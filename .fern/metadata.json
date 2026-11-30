@@ -1,0 +1,16 @@
+{
+  "cliVersion": "5.229.0",
+  "generatorName": "fernapi/fern-go-sdk",
+  "generatorVersion": "1.72.3",
+  "generatorConfig": {
+    "module": {
+      "path": "github.com/fastspring-ddiestra/fastspring-go-sdk",
+      "version": "1.21"
+    },
+    "packageName": "dfs"
+  },
+  "originGitCommit": "23791a41afe603d97e4744526dbdb5e511c196aa",
+  "originGitCommitIsDirty": true,
+  "invokedBy": "manual",
+  "requestedVersion": "1.0.0"
+}
