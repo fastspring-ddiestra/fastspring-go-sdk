@@ -6,6 +6,7 @@ import (
 	context "context"
 	os "os"
 
+	dfs "github.com/fastspring-ddiestra/fastspring-go-sdk"
 	core "github.com/fastspring-ddiestra/fastspring-go-sdk/core"
 	internal "github.com/fastspring-ddiestra/fastspring-go-sdk/internal"
 	option "github.com/fastspring-ddiestra/fastspring-go-sdk/option"
@@ -62,7 +63,7 @@ func (c *Client) Retrieve(
 	ctx context.Context,
 	request *subscriptions.RetrieveCancelSurveyRequest,
 	opts ...option.RequestOption,
-) (*subscriptions.RetrieveCancelSurveyResponse, error) {
+) (*dfs.CancelSurveyResponse, error) {
 	response, err := c.WithRawResponse.Retrieve(
 		ctx,
 		request,

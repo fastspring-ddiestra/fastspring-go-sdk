@@ -2732,609 +2732,6 @@ func TestSettersMarkExplicitCancelReason(t *testing.T) {
 
 }
 
-func TestSettersCancelSurveyReasonsResponse(t *testing.T) {
-	t.Run("SetLanguage", func(t *testing.T) {
-		obj := &CancelSurveyReasonsResponse{}
-		var fernTestValueLanguage *string
-		obj.SetLanguage(fernTestValueLanguage)
-		assert.Equal(t, fernTestValueLanguage, obj.Language)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetSite", func(t *testing.T) {
-		obj := &CancelSurveyReasonsResponse{}
-		var fernTestValueSite *string
-		obj.SetSite(fernTestValueSite)
-		assert.Equal(t, fernTestValueSite, obj.Site)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetSubscription", func(t *testing.T) {
-		obj := &CancelSurveyReasonsResponse{}
-		var fernTestValueSubscription *CancelSurveyReasonsResponseSubscription
-		obj.SetSubscription(fernTestValueSubscription)
-		assert.Equal(t, fernTestValueSubscription, obj.Subscription)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetReasons", func(t *testing.T) {
-		obj := &CancelSurveyReasonsResponse{}
-		var fernTestValueReasons []*CancelReason
-		obj.SetReasons(fernTestValueReasons)
-		assert.Equal(t, fernTestValueReasons, obj.Reasons)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersCancelSurveyReasonsResponse(t *testing.T) {
-	t.Run("GetLanguage", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		var expected *string
-		obj.Language = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetLanguage(), "getter should return the property value")
-	})
-
-	t.Run("GetLanguage_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		obj.Language = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetLanguage(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetLanguage_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetLanguage() // Should return zero value
-	})
-
-	t.Run("GetSite", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		var expected *string
-		obj.Site = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSite(), "getter should return the property value")
-	})
-
-	t.Run("GetSite_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		obj.Site = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSite(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSite_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSite() // Should return zero value
-	})
-
-	t.Run("GetSubscription", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		var expected *CancelSurveyReasonsResponseSubscription
-		obj.Subscription = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSubscription(), "getter should return the property value")
-	})
-
-	t.Run("GetSubscription_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		obj.Subscription = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSubscription(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSubscription_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSubscription() // Should return zero value
-	})
-
-	t.Run("GetReasons", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		var expected []*CancelReason
-		obj.Reasons = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetReasons(), "getter should return the property value")
-	})
-
-	t.Run("GetReasons_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		obj.Reasons = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetReasons(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetReasons_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetReasons() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitCancelSurveyReasonsResponse(t *testing.T) {
-	t.Run("SetLanguage_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		var fernTestValueLanguage *string
-
-		// Act
-		obj.SetLanguage(fernTestValueLanguage)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSite_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		var fernTestValueSite *string
-
-		// Act
-		obj.SetSite(fernTestValueSite)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSubscription_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		var fernTestValueSubscription *CancelSurveyReasonsResponseSubscription
-
-		// Act
-		obj.SetSubscription(fernTestValueSubscription)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetReasons_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-		var fernTestValueReasons []*CancelReason
-
-		// Act
-		obj.SetReasons(fernTestValueReasons)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersCancelSurveyReasonsResponseSubscription(t *testing.T) {
-	t.Run("SetSubscriptionID", func(t *testing.T) {
-		obj := &CancelSurveyReasonsResponseSubscription{}
-		var fernTestValueSubscriptionID *string
-		obj.SetSubscriptionID(fernTestValueSubscriptionID)
-		assert.Equal(t, fernTestValueSubscriptionID, obj.SubscriptionID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetProduct", func(t *testing.T) {
-		obj := &CancelSurveyReasonsResponseSubscription{}
-		var fernTestValueProduct *CancelSurveyReasonsResponseSubscriptionProduct
-		obj.SetProduct(fernTestValueProduct)
-		assert.Equal(t, fernTestValueProduct, obj.Product)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersCancelSurveyReasonsResponseSubscription(t *testing.T) {
-	t.Run("GetSubscriptionID", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscription{}
-		var expected *string
-		obj.SubscriptionID = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSubscriptionID(), "getter should return the property value")
-	})
-
-	t.Run("GetSubscriptionID_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscription{}
-		obj.SubscriptionID = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSubscriptionID(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSubscriptionID_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponseSubscription
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSubscriptionID() // Should return zero value
-	})
-
-	t.Run("GetProduct", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscription{}
-		var expected *CancelSurveyReasonsResponseSubscriptionProduct
-		obj.Product = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetProduct(), "getter should return the property value")
-	})
-
-	t.Run("GetProduct_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscription{}
-		obj.Product = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetProduct(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetProduct_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponseSubscription
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetProduct() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitCancelSurveyReasonsResponseSubscription(t *testing.T) {
-	t.Run("SetSubscriptionID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscription{}
-		var fernTestValueSubscriptionID *string
-
-		// Act
-		obj.SetSubscriptionID(fernTestValueSubscriptionID)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetProduct_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscription{}
-		var fernTestValueProduct *CancelSurveyReasonsResponseSubscriptionProduct
-
-		// Act
-		obj.SetProduct(fernTestValueProduct)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersCancelSurveyReasonsResponseSubscriptionProduct(t *testing.T) {
-	t.Run("SetPath", func(t *testing.T) {
-		obj := &CancelSurveyReasonsResponseSubscriptionProduct{}
-		var fernTestValuePath *string
-		obj.SetPath(fernTestValuePath)
-		assert.Equal(t, fernTestValuePath, obj.Path)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetDisplayName", func(t *testing.T) {
-		obj := &CancelSurveyReasonsResponseSubscriptionProduct{}
-		var fernTestValueDisplayName *string
-		obj.SetDisplayName(fernTestValueDisplayName)
-		assert.Equal(t, fernTestValueDisplayName, obj.DisplayName)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersCancelSurveyReasonsResponseSubscriptionProduct(t *testing.T) {
-	t.Run("GetPath", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscriptionProduct{}
-		var expected *string
-		obj.Path = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPath(), "getter should return the property value")
-	})
-
-	t.Run("GetPath_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscriptionProduct{}
-		obj.Path = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetPath(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetPath_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponseSubscriptionProduct
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPath() // Should return zero value
-	})
-
-	t.Run("GetDisplayName", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscriptionProduct{}
-		var expected *string
-		obj.DisplayName = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetDisplayName(), "getter should return the property value")
-	})
-
-	t.Run("GetDisplayName_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscriptionProduct{}
-		obj.DisplayName = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetDisplayName(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetDisplayName_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponseSubscriptionProduct
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetDisplayName() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitCancelSurveyReasonsResponseSubscriptionProduct(t *testing.T) {
-	t.Run("SetPath_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscriptionProduct{}
-		var fernTestValuePath *string
-
-		// Act
-		obj.SetPath(fernTestValuePath)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetDisplayName_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscriptionProduct{}
-		var fernTestValueDisplayName *string
-
-		// Act
-		obj.SetDisplayName(fernTestValueDisplayName)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
 func TestSettersCancelSurveyRecord(t *testing.T) {
 	t.Run("SetReasonID", func(t *testing.T) {
 		obj := &CancelSurveyRecord{}
@@ -3776,9 +3173,9 @@ func TestSettersMarkExplicitCancelSurveyRecord(t *testing.T) {
 
 }
 
-func TestSettersCancelSurveyRecordedResponse(t *testing.T) {
+func TestSettersCancelSurveyResponse(t *testing.T) {
 	t.Run("SetLanguage", func(t *testing.T) {
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		var fernTestValueLanguage *string
 		obj.SetLanguage(fernTestValueLanguage)
 		assert.Equal(t, fernTestValueLanguage, obj.Language)
@@ -3786,7 +3183,7 @@ func TestSettersCancelSurveyRecordedResponse(t *testing.T) {
 	})
 
 	t.Run("SetSite", func(t *testing.T) {
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		var fernTestValueSite *string
 		obj.SetSite(fernTestValueSite)
 		assert.Equal(t, fernTestValueSite, obj.Site)
@@ -3794,15 +3191,23 @@ func TestSettersCancelSurveyRecordedResponse(t *testing.T) {
 	})
 
 	t.Run("SetSubscription", func(t *testing.T) {
-		obj := &CancelSurveyRecordedResponse{}
-		var fernTestValueSubscription *CancelSurveyRecordedResponseSubscription
+		obj := &CancelSurveyResponse{}
+		var fernTestValueSubscription *CancelSurveyResponseSubscription
 		obj.SetSubscription(fernTestValueSubscription)
 		assert.Equal(t, fernTestValueSubscription, obj.Subscription)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetReasons", func(t *testing.T) {
+		obj := &CancelSurveyResponse{}
+		var fernTestValueReasons []*CancelReason
+		obj.SetReasons(fernTestValueReasons)
+		assert.Equal(t, fernTestValueReasons, obj.Reasons)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCancelSurvey", func(t *testing.T) {
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		var fernTestValueCancelSurvey *CancelSurveyRecord
 		obj.SetCancelSurvey(fernTestValueCancelSurvey)
 		assert.Equal(t, fernTestValueCancelSurvey, obj.CancelSurvey)
@@ -3811,11 +3216,11 @@ func TestSettersCancelSurveyRecordedResponse(t *testing.T) {
 
 }
 
-func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
+func TestGettersCancelSurveyResponse(t *testing.T) {
 	t.Run("GetLanguage", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		var expected *string
 		obj.Language = expected
 
@@ -3826,7 +3231,7 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 	t.Run("GetLanguage_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		obj.Language = nil
 
 		// Act & Assert
@@ -3835,7 +3240,7 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 
 	t.Run("GetLanguage_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponse
+		var obj *CancelSurveyResponse
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3848,7 +3253,7 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 	t.Run("GetSite", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		var expected *string
 		obj.Site = expected
 
@@ -3859,7 +3264,7 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 	t.Run("GetSite_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		obj.Site = nil
 
 		// Act & Assert
@@ -3868,7 +3273,7 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 
 	t.Run("GetSite_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponse
+		var obj *CancelSurveyResponse
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3881,8 +3286,8 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 	t.Run("GetSubscription", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
-		var expected *CancelSurveyRecordedResponseSubscription
+		obj := &CancelSurveyResponse{}
+		var expected *CancelSurveyResponseSubscription
 		obj.Subscription = expected
 
 		// Act & Assert
@@ -3892,7 +3297,7 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 	t.Run("GetSubscription_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		obj.Subscription = nil
 
 		// Act & Assert
@@ -3901,7 +3306,7 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 
 	t.Run("GetSubscription_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponse
+		var obj *CancelSurveyResponse
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3911,10 +3316,43 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 		_ = obj.GetSubscription() // Should return zero value
 	})
 
+	t.Run("GetReasons", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CancelSurveyResponse{}
+		var expected []*CancelReason
+		obj.Reasons = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetReasons(), "getter should return the property value")
+	})
+
+	t.Run("GetReasons_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CancelSurveyResponse{}
+		obj.Reasons = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetReasons(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetReasons_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CancelSurveyResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetReasons() // Should return zero value
+	})
+
 	t.Run("GetCancelSurvey", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		var expected *CancelSurveyRecord
 		obj.CancelSurvey = expected
 
@@ -3925,7 +3363,7 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 	t.Run("GetCancelSurvey_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		obj.CancelSurvey = nil
 
 		// Act & Assert
@@ -3934,7 +3372,7 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 
 	t.Run("GetCancelSurvey_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponse
+		var obj *CancelSurveyResponse
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -3946,11 +3384,11 @@ func TestGettersCancelSurveyRecordedResponse(t *testing.T) {
 
 }
 
-func TestSettersMarkExplicitCancelSurveyRecordedResponse(t *testing.T) {
+func TestSettersMarkExplicitCancelSurveyResponse(t *testing.T) {
 	t.Run("SetLanguage_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		var fernTestValueLanguage *string
 
 		// Act
@@ -3981,7 +3419,7 @@ func TestSettersMarkExplicitCancelSurveyRecordedResponse(t *testing.T) {
 	t.Run("SetSite_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		var fernTestValueSite *string
 
 		// Act
@@ -4012,8 +3450,8 @@ func TestSettersMarkExplicitCancelSurveyRecordedResponse(t *testing.T) {
 	t.Run("SetSubscription_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
-		var fernTestValueSubscription *CancelSurveyRecordedResponseSubscription
+		obj := &CancelSurveyResponse{}
+		var fernTestValueSubscription *CancelSurveyResponseSubscription
 
 		// Act
 		obj.SetSubscription(fernTestValueSubscription)
@@ -4040,10 +3478,41 @@ func TestSettersMarkExplicitCancelSurveyRecordedResponse(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetReasons_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CancelSurveyResponse{}
+		var fernTestValueReasons []*CancelReason
+
+		// Act
+		obj.SetReasons(fernTestValueReasons)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetCancelSurvey_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		var fernTestValueCancelSurvey *CancelSurveyRecord
 
 		// Act
@@ -4073,9 +3542,9 @@ func TestSettersMarkExplicitCancelSurveyRecordedResponse(t *testing.T) {
 
 }
 
-func TestSettersCancelSurveyRecordedResponseSubscription(t *testing.T) {
+func TestSettersCancelSurveyResponseSubscription(t *testing.T) {
 	t.Run("SetSubscriptionID", func(t *testing.T) {
-		obj := &CancelSurveyRecordedResponseSubscription{}
+		obj := &CancelSurveyResponseSubscription{}
 		var fernTestValueSubscriptionID *string
 		obj.SetSubscriptionID(fernTestValueSubscriptionID)
 		assert.Equal(t, fernTestValueSubscriptionID, obj.SubscriptionID)
@@ -4083,8 +3552,8 @@ func TestSettersCancelSurveyRecordedResponseSubscription(t *testing.T) {
 	})
 
 	t.Run("SetProduct", func(t *testing.T) {
-		obj := &CancelSurveyRecordedResponseSubscription{}
-		var fernTestValueProduct *CancelSurveyRecordedResponseSubscriptionProduct
+		obj := &CancelSurveyResponseSubscription{}
+		var fernTestValueProduct *CancelSurveyResponseSubscriptionProduct
 		obj.SetProduct(fernTestValueProduct)
 		assert.Equal(t, fernTestValueProduct, obj.Product)
 		assert.NotNil(t, obj.explicitFields)
@@ -4092,11 +3561,11 @@ func TestSettersCancelSurveyRecordedResponseSubscription(t *testing.T) {
 
 }
 
-func TestGettersCancelSurveyRecordedResponseSubscription(t *testing.T) {
+func TestGettersCancelSurveyResponseSubscription(t *testing.T) {
 	t.Run("GetSubscriptionID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscription{}
+		obj := &CancelSurveyResponseSubscription{}
 		var expected *string
 		obj.SubscriptionID = expected
 
@@ -4107,7 +3576,7 @@ func TestGettersCancelSurveyRecordedResponseSubscription(t *testing.T) {
 	t.Run("GetSubscriptionID_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscription{}
+		obj := &CancelSurveyResponseSubscription{}
 		obj.SubscriptionID = nil
 
 		// Act & Assert
@@ -4116,7 +3585,7 @@ func TestGettersCancelSurveyRecordedResponseSubscription(t *testing.T) {
 
 	t.Run("GetSubscriptionID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponseSubscription
+		var obj *CancelSurveyResponseSubscription
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -4129,8 +3598,8 @@ func TestGettersCancelSurveyRecordedResponseSubscription(t *testing.T) {
 	t.Run("GetProduct", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscription{}
-		var expected *CancelSurveyRecordedResponseSubscriptionProduct
+		obj := &CancelSurveyResponseSubscription{}
+		var expected *CancelSurveyResponseSubscriptionProduct
 		obj.Product = expected
 
 		// Act & Assert
@@ -4140,7 +3609,7 @@ func TestGettersCancelSurveyRecordedResponseSubscription(t *testing.T) {
 	t.Run("GetProduct_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscription{}
+		obj := &CancelSurveyResponseSubscription{}
 		obj.Product = nil
 
 		// Act & Assert
@@ -4149,7 +3618,7 @@ func TestGettersCancelSurveyRecordedResponseSubscription(t *testing.T) {
 
 	t.Run("GetProduct_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponseSubscription
+		var obj *CancelSurveyResponseSubscription
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -4161,11 +3630,11 @@ func TestGettersCancelSurveyRecordedResponseSubscription(t *testing.T) {
 
 }
 
-func TestSettersMarkExplicitCancelSurveyRecordedResponseSubscription(t *testing.T) {
+func TestSettersMarkExplicitCancelSurveyResponseSubscription(t *testing.T) {
 	t.Run("SetSubscriptionID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscription{}
+		obj := &CancelSurveyResponseSubscription{}
 		var fernTestValueSubscriptionID *string
 
 		// Act
@@ -4196,8 +3665,8 @@ func TestSettersMarkExplicitCancelSurveyRecordedResponseSubscription(t *testing.
 	t.Run("SetProduct_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscription{}
-		var fernTestValueProduct *CancelSurveyRecordedResponseSubscriptionProduct
+		obj := &CancelSurveyResponseSubscription{}
+		var fernTestValueProduct *CancelSurveyResponseSubscriptionProduct
 
 		// Act
 		obj.SetProduct(fernTestValueProduct)
@@ -4226,9 +3695,9 @@ func TestSettersMarkExplicitCancelSurveyRecordedResponseSubscription(t *testing.
 
 }
 
-func TestSettersCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
+func TestSettersCancelSurveyResponseSubscriptionProduct(t *testing.T) {
 	t.Run("SetPath", func(t *testing.T) {
-		obj := &CancelSurveyRecordedResponseSubscriptionProduct{}
+		obj := &CancelSurveyResponseSubscriptionProduct{}
 		var fernTestValuePath *string
 		obj.SetPath(fernTestValuePath)
 		assert.Equal(t, fernTestValuePath, obj.Path)
@@ -4236,7 +3705,7 @@ func TestSettersCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
 	})
 
 	t.Run("SetDisplayName", func(t *testing.T) {
-		obj := &CancelSurveyRecordedResponseSubscriptionProduct{}
+		obj := &CancelSurveyResponseSubscriptionProduct{}
 		var fernTestValueDisplayName *string
 		obj.SetDisplayName(fernTestValueDisplayName)
 		assert.Equal(t, fernTestValueDisplayName, obj.DisplayName)
@@ -4245,11 +3714,11 @@ func TestSettersCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
 
 }
 
-func TestGettersCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
+func TestGettersCancelSurveyResponseSubscriptionProduct(t *testing.T) {
 	t.Run("GetPath", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscriptionProduct{}
+		obj := &CancelSurveyResponseSubscriptionProduct{}
 		var expected *string
 		obj.Path = expected
 
@@ -4260,7 +3729,7 @@ func TestGettersCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
 	t.Run("GetPath_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscriptionProduct{}
+		obj := &CancelSurveyResponseSubscriptionProduct{}
 		obj.Path = nil
 
 		// Act & Assert
@@ -4269,7 +3738,7 @@ func TestGettersCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
 
 	t.Run("GetPath_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponseSubscriptionProduct
+		var obj *CancelSurveyResponseSubscriptionProduct
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -4282,7 +3751,7 @@ func TestGettersCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
 	t.Run("GetDisplayName", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscriptionProduct{}
+		obj := &CancelSurveyResponseSubscriptionProduct{}
 		var expected *string
 		obj.DisplayName = expected
 
@@ -4293,7 +3762,7 @@ func TestGettersCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
 	t.Run("GetDisplayName_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscriptionProduct{}
+		obj := &CancelSurveyResponseSubscriptionProduct{}
 		obj.DisplayName = nil
 
 		// Act & Assert
@@ -4302,7 +3771,7 @@ func TestGettersCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
 
 	t.Run("GetDisplayName_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponseSubscriptionProduct
+		var obj *CancelSurveyResponseSubscriptionProduct
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -4314,11 +3783,11 @@ func TestGettersCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
 
 }
 
-func TestSettersMarkExplicitCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
+func TestSettersMarkExplicitCancelSurveyResponseSubscriptionProduct(t *testing.T) {
 	t.Run("SetPath_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscriptionProduct{}
+		obj := &CancelSurveyResponseSubscriptionProduct{}
 		var fernTestValuePath *string
 
 		// Act
@@ -4349,7 +3818,7 @@ func TestSettersMarkExplicitCancelSurveyRecordedResponseSubscriptionProduct(t *t
 	t.Run("SetDisplayName_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscriptionProduct{}
+		obj := &CancelSurveyResponseSubscriptionProduct{}
 		var fernTestValueDisplayName *string
 
 		// Act
@@ -9821,6 +9290,14 @@ func TestSettersDeleteCodesSuccessResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetError", func(t *testing.T) {
+		obj := &DeleteCodesSuccessResponse{}
+		var fernTestValueError *string
+		obj.SetError(fernTestValueError)
+		assert.Equal(t, fernTestValueError, obj.Error)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersDeleteCodesSuccessResponse(t *testing.T) {
@@ -9956,6 +9433,39 @@ func TestGettersDeleteCodesSuccessResponse(t *testing.T) {
 		_ = obj.GetResult() // Should return zero value
 	})
 
+	t.Run("GetError", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DeleteCodesSuccessResponse{}
+		var expected *string
+		obj.Error = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetError(), "getter should return the property value")
+	})
+
+	t.Run("GetError_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DeleteCodesSuccessResponse{}
+		obj.Error = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetError(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetError_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DeleteCodesSuccessResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetError() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitDeleteCodesSuccessResponse(t *testing.T) {
@@ -10060,6 +9570,37 @@ func TestSettersMarkExplicitDeleteCodesSuccessResponse(t *testing.T) {
 
 		// Act
 		obj.SetResult(fernTestValueResult)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetError_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DeleteCodesSuccessResponse{}
+		var fernTestValueError *string
+
+		// Act
+		obj.SetError(fernTestValueError)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -61129,105 +60670,6 @@ func TestJSONMarshalingCancelReason(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingCancelSurveyReasonsResponse(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponse{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled CancelSurveyReasonsResponse
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj CancelSurveyReasonsResponse
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj CancelSurveyReasonsResponse
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingCancelSurveyReasonsResponseSubscription(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscription{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled CancelSurveyReasonsResponseSubscription
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj CancelSurveyReasonsResponseSubscription
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj CancelSurveyReasonsResponseSubscription
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingCancelSurveyReasonsResponseSubscriptionProduct(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CancelSurveyReasonsResponseSubscriptionProduct{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled CancelSurveyReasonsResponseSubscriptionProduct
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj CancelSurveyReasonsResponseSubscriptionProduct
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj CancelSurveyReasonsResponseSubscriptionProduct
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
 func TestJSONMarshalingCancelSurveyRecord(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -61261,11 +60703,11 @@ func TestJSONMarshalingCancelSurveyRecord(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingCancelSurveyRecordedResponse(t *testing.T) {
+func TestJSONMarshalingCancelSurveyResponse(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -61274,31 +60716,31 @@ func TestJSONMarshalingCancelSurveyRecordedResponse(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled CancelSurveyRecordedResponse
+		var unmarshaled CancelSurveyResponse
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj CancelSurveyRecordedResponse
+		var obj CancelSurveyResponse
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj CancelSurveyRecordedResponse
+		var obj CancelSurveyResponse
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
 }
 
-func TestJSONMarshalingCancelSurveyRecordedResponseSubscription(t *testing.T) {
+func TestJSONMarshalingCancelSurveyResponseSubscription(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscription{}
+		obj := &CancelSurveyResponseSubscription{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -61307,31 +60749,31 @@ func TestJSONMarshalingCancelSurveyRecordedResponseSubscription(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled CancelSurveyRecordedResponseSubscription
+		var unmarshaled CancelSurveyResponseSubscription
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj CancelSurveyRecordedResponseSubscription
+		var obj CancelSurveyResponseSubscription
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj CancelSurveyRecordedResponseSubscription
+		var obj CancelSurveyResponseSubscription
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
 }
 
-func TestJSONMarshalingCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
+func TestJSONMarshalingCancelSurveyResponseSubscriptionProduct(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CancelSurveyRecordedResponseSubscriptionProduct{}
+		obj := &CancelSurveyResponseSubscriptionProduct{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -61340,21 +60782,21 @@ func TestJSONMarshalingCancelSurveyRecordedResponseSubscriptionProduct(t *testin
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled CancelSurveyRecordedResponseSubscriptionProduct
+		var unmarshaled CancelSurveyResponseSubscriptionProduct
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj CancelSurveyRecordedResponseSubscriptionProduct
+		var obj CancelSurveyResponseSubscriptionProduct
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj CancelSurveyRecordedResponseSubscriptionProduct
+		var obj CancelSurveyResponseSubscriptionProduct
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -66972,54 +66414,6 @@ func TestStringCancelReason(t *testing.T) {
 	})
 }
 
-func TestStringCancelSurveyReasonsResponse(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &CancelSurveyReasonsResponse{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponse
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringCancelSurveyReasonsResponseSubscription(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &CancelSurveyReasonsResponseSubscription{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponseSubscription
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringCancelSurveyReasonsResponseSubscriptionProduct(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &CancelSurveyReasonsResponseSubscriptionProduct{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponseSubscriptionProduct
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
 func TestStringCancelSurveyRecord(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -67036,49 +66430,49 @@ func TestStringCancelSurveyRecord(t *testing.T) {
 	})
 }
 
-func TestStringCancelSurveyRecordedResponse(t *testing.T) {
+func TestStringCancelSurveyResponse(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponse
+		var obj *CancelSurveyResponse
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
 }
 
-func TestStringCancelSurveyRecordedResponseSubscription(t *testing.T) {
+func TestStringCancelSurveyResponseSubscription(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &CancelSurveyRecordedResponseSubscription{}
+		obj := &CancelSurveyResponseSubscription{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponseSubscription
+		var obj *CancelSurveyResponseSubscription
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
 }
 
-func TestStringCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
+func TestStringCancelSurveyResponseSubscriptionProduct(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &CancelSurveyRecordedResponseSubscriptionProduct{}
+		obj := &CancelSurveyResponseSubscriptionProduct{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponseSubscriptionProduct
+		var obj *CancelSurveyResponseSubscriptionProduct
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -69604,6 +68998,13 @@ func TestEnumDeleteCodesSuccessResponseResult(t *testing.T) {
 		assert.Equal(t, DeleteCodesSuccessResponseResult("success"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_error", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDeleteCodesSuccessResponseResultFromString("error")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DeleteCodesSuccessResponseResult("error"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewDeleteCodesSuccessResponseResultFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -69918,75 +69319,6 @@ func TestExtraPropertiesCancelReason(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesCancelSurveyReasonsResponse(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &CancelSurveyReasonsResponse{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponse
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesCancelSurveyReasonsResponseSubscription(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &CancelSurveyReasonsResponseSubscription{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponseSubscription
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesCancelSurveyReasonsResponseSubscriptionProduct(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &CancelSurveyReasonsResponseSubscriptionProduct{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CancelSurveyReasonsResponseSubscriptionProduct
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
 func TestExtraPropertiesCancelSurveyRecord(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -70010,10 +69342,10 @@ func TestExtraPropertiesCancelSurveyRecord(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesCancelSurveyRecordedResponse(t *testing.T) {
+func TestExtraPropertiesCancelSurveyResponse(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &CancelSurveyRecordedResponse{}
+		obj := &CancelSurveyResponse{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -70027,16 +69359,16 @@ func TestExtraPropertiesCancelSurveyRecordedResponse(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponse
+		var obj *CancelSurveyResponse
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
 }
 
-func TestExtraPropertiesCancelSurveyRecordedResponseSubscription(t *testing.T) {
+func TestExtraPropertiesCancelSurveyResponseSubscription(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &CancelSurveyRecordedResponseSubscription{}
+		obj := &CancelSurveyResponseSubscription{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -70050,16 +69382,16 @@ func TestExtraPropertiesCancelSurveyRecordedResponseSubscription(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponseSubscription
+		var obj *CancelSurveyResponseSubscription
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
 }
 
-func TestExtraPropertiesCancelSurveyRecordedResponseSubscriptionProduct(t *testing.T) {
+func TestExtraPropertiesCancelSurveyResponseSubscriptionProduct(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &CancelSurveyRecordedResponseSubscriptionProduct{}
+		obj := &CancelSurveyResponseSubscriptionProduct{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -70073,7 +69405,7 @@ func TestExtraPropertiesCancelSurveyRecordedResponseSubscriptionProduct(t *testi
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CancelSurveyRecordedResponseSubscriptionProduct
+		var obj *CancelSurveyResponseSubscriptionProduct
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

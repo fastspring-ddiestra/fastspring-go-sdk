@@ -799,6 +799,14 @@ func TestSettersAddCodesSuccessResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetError", func(t *testing.T) {
+		obj := &AddCodesSuccessResponse{}
+		var fernTestValueError *string
+		obj.SetError(fernTestValueError)
+		assert.Equal(t, fernTestValueError, obj.Error)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersAddCodesSuccessResponse(t *testing.T) {
@@ -901,6 +909,39 @@ func TestGettersAddCodesSuccessResponse(t *testing.T) {
 		_ = obj.GetResult() // Should return zero value
 	})
 
+	t.Run("GetError", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AddCodesSuccessResponse{}
+		var expected *string
+		obj.Error = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetError(), "getter should return the property value")
+	})
+
+	t.Run("GetError_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AddCodesSuccessResponse{}
+		obj.Error = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetError(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetError_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AddCodesSuccessResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetError() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitAddCodesSuccessResponse(t *testing.T) {
@@ -974,6 +1015,37 @@ func TestSettersMarkExplicitAddCodesSuccessResponse(t *testing.T) {
 
 		// Act
 		obj.SetResult(fernTestValueResult)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetError_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AddCodesSuccessResponse{}
+		var fernTestValueError *string
+
+		// Act
+		obj.SetError(fernTestValueError)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2428,6 +2500,14 @@ func TestSettersDeleteCouponSuccessResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetError", func(t *testing.T) {
+		obj := &DeleteCouponSuccessResponse{}
+		var fernTestValueError *string
+		obj.SetError(fernTestValueError)
+		assert.Equal(t, fernTestValueError, obj.Error)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersDeleteCouponSuccessResponse(t *testing.T) {
@@ -2530,6 +2610,39 @@ func TestGettersDeleteCouponSuccessResponse(t *testing.T) {
 		_ = obj.GetResult() // Should return zero value
 	})
 
+	t.Run("GetError", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DeleteCouponSuccessResponse{}
+		var expected *string
+		obj.Error = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetError(), "getter should return the property value")
+	})
+
+	t.Run("GetError_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DeleteCouponSuccessResponse{}
+		obj.Error = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetError(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetError_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DeleteCouponSuccessResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetError() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitDeleteCouponSuccessResponse(t *testing.T) {
@@ -2603,6 +2716,37 @@ func TestSettersMarkExplicitDeleteCouponSuccessResponse(t *testing.T) {
 
 		// Act
 		obj.SetResult(fernTestValueResult)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetError_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DeleteCouponSuccessResponse{}
+		var fernTestValueError *string
+
+		// Act
+		obj.SetError(fernTestValueError)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -5459,6 +5603,13 @@ func TestEnumAddCodesSuccessResponseResult(t *testing.T) {
 		assert.Equal(t, AddCodesSuccessResponseResult("success"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_error", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAddCodesSuccessResponseResultFromString("error")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AddCodesSuccessResponseResult("error"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAddCodesSuccessResponseResultFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -5501,6 +5652,13 @@ func TestEnumDeleteCouponSuccessResponseResult(t *testing.T) {
 		val, err := NewDeleteCouponSuccessResponseResultFromString("success")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, DeleteCouponSuccessResponseResult("success"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_error", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDeleteCouponSuccessResponseResultFromString("error")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DeleteCouponSuccessResponseResult("error"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

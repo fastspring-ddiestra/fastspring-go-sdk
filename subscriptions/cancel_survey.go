@@ -3,10 +3,7 @@
 package subscriptions
 
 import (
-	json "encoding/json"
 	fmt "fmt"
-	fastspringgosdk "github.com/fastspring-ddiestra/fastspring-go-sdk"
-	internal "github.com/fastspring-ddiestra/fastspring-go-sdk/internal"
 	big "math/big"
 )
 
@@ -131,98 +128,4 @@ func NewRetrieveCancelSurveyRequestLangFromString(s string) (RetrieveCancelSurve
 
 func (r RetrieveCancelSurveyRequestLang) Ptr() *RetrieveCancelSurveyRequestLang {
 	return &r
-}
-
-type RetrieveCancelSurveyResponse struct {
-	CancelSurveyReasonsResponse  *fastspringgosdk.CancelSurveyReasonsResponse
-	CancelSurveyRecordedResponse *fastspringgosdk.CancelSurveyRecordedResponse
-
-	typ string
-}
-
-func (r *RetrieveCancelSurveyResponse) GetCancelSurveyReasonsResponse() *fastspringgosdk.CancelSurveyReasonsResponse {
-	if r == nil {
-		return nil
-	}
-	return r.CancelSurveyReasonsResponse
-}
-
-func (r *RetrieveCancelSurveyResponse) GetCancelSurveyRecordedResponse() *fastspringgosdk.CancelSurveyRecordedResponse {
-	if r == nil {
-		return nil
-	}
-	return r.CancelSurveyRecordedResponse
-}
-
-func (r *RetrieveCancelSurveyResponse) UnmarshalJSON(data []byte) error {
-	if internal.MatchesObjectKeys(data, []string{"language", "site", "subscription", "reasons"}, []string{"reasons"}) {
-		valueCancelSurveyReasonsResponse := new(fastspringgosdk.CancelSurveyReasonsResponse)
-		if err := json.Unmarshal(data, &valueCancelSurveyReasonsResponse); err == nil {
-			r.typ = "CancelSurveyReasonsResponse"
-			r.CancelSurveyReasonsResponse = valueCancelSurveyReasonsResponse
-			return nil
-		}
-	}
-	if internal.MatchesObjectKeys(data, []string{"language", "site", "subscription", "cancelSurvey"}, []string{"cancelSurvey"}) {
-		valueCancelSurveyRecordedResponse := new(fastspringgosdk.CancelSurveyRecordedResponse)
-		if err := json.Unmarshal(data, &valueCancelSurveyRecordedResponse); err == nil {
-			r.typ = "CancelSurveyRecordedResponse"
-			r.CancelSurveyRecordedResponse = valueCancelSurveyRecordedResponse
-			return nil
-		}
-	}
-	if internal.HasObjectKeys(data, []string{"reasons"}) {
-		valueCancelSurveyReasonsResponse := new(fastspringgosdk.CancelSurveyReasonsResponse)
-		if err := json.Unmarshal(data, &valueCancelSurveyReasonsResponse); err == nil {
-			r.typ = "CancelSurveyReasonsResponse"
-			r.CancelSurveyReasonsResponse = valueCancelSurveyReasonsResponse
-			return nil
-		}
-	}
-	if internal.HasObjectKeys(data, []string{"cancelSurvey"}) {
-		valueCancelSurveyRecordedResponse := new(fastspringgosdk.CancelSurveyRecordedResponse)
-		if err := json.Unmarshal(data, &valueCancelSurveyRecordedResponse); err == nil {
-			r.typ = "CancelSurveyRecordedResponse"
-			r.CancelSurveyRecordedResponse = valueCancelSurveyRecordedResponse
-			return nil
-		}
-	}
-	valueCancelSurveyReasonsResponse := new(fastspringgosdk.CancelSurveyReasonsResponse)
-	if err := json.Unmarshal(data, &valueCancelSurveyReasonsResponse); err == nil {
-		r.typ = "CancelSurveyReasonsResponse"
-		r.CancelSurveyReasonsResponse = valueCancelSurveyReasonsResponse
-		return nil
-	}
-	valueCancelSurveyRecordedResponse := new(fastspringgosdk.CancelSurveyRecordedResponse)
-	if err := json.Unmarshal(data, &valueCancelSurveyRecordedResponse); err == nil {
-		r.typ = "CancelSurveyRecordedResponse"
-		r.CancelSurveyRecordedResponse = valueCancelSurveyRecordedResponse
-		return nil
-	}
-	return fmt.Errorf("%s cannot be deserialized as a %T", data, r)
-}
-
-func (r RetrieveCancelSurveyResponse) MarshalJSON() ([]byte, error) {
-	if r.typ == "CancelSurveyReasonsResponse" || r.CancelSurveyReasonsResponse != nil {
-		return json.Marshal(r.CancelSurveyReasonsResponse)
-	}
-	if r.typ == "CancelSurveyRecordedResponse" || r.CancelSurveyRecordedResponse != nil {
-		return json.Marshal(r.CancelSurveyRecordedResponse)
-	}
-	return nil, fmt.Errorf("type %T does not include a non-empty union type", r)
-}
-
-type RetrieveCancelSurveyResponseVisitor interface {
-	VisitCancelSurveyReasonsResponse(*fastspringgosdk.CancelSurveyReasonsResponse) error
-	VisitCancelSurveyRecordedResponse(*fastspringgosdk.CancelSurveyRecordedResponse) error
-}
-
-func (r *RetrieveCancelSurveyResponse) Accept(visitor RetrieveCancelSurveyResponseVisitor) error {
-	if r.typ == "CancelSurveyReasonsResponse" || r.CancelSurveyReasonsResponse != nil {
-		return visitor.VisitCancelSurveyReasonsResponse(r.CancelSurveyReasonsResponse)
-	}
-	if r.typ == "CancelSurveyRecordedResponse" || r.CancelSurveyRecordedResponse != nil {
-		return visitor.VisitCancelSurveyRecordedResponse(r.CancelSurveyRecordedResponse)
-	}
-	return fmt.Errorf("type %T does not include a non-empty union type", r)
 }

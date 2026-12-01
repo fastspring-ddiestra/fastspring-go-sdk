@@ -183,11 +183,13 @@ func (r *RetrieveProductsRequest) SetProductPath(productPath string) {
 }
 
 var (
-	createProductsResponseFieldProducts = big.NewInt(1 << 0)
+	createOrUpdateProductsResponseFieldProducts = big.NewInt(1 << 0)
 )
 
-type CreateProductsResponse struct {
-	Products []*CreateProductsResponseProductsItem `json:"products,omitempty" url:"products,omitempty"`
+// One entry per product in the request. Each product is created or updated independently, so a
+// single response can mix created and updated products: check `action` on each entry.
+type CreateOrUpdateProductsResponse struct {
+	Products []*CreateOrUpdateProductsResponseProductsItem `json:"products,omitempty" url:"products,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -196,21 +198,21 @@ type CreateProductsResponse struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *CreateProductsResponse) GetProducts() []*CreateProductsResponseProductsItem {
+func (c *CreateOrUpdateProductsResponse) GetProducts() []*CreateOrUpdateProductsResponseProductsItem {
 	if c == nil {
 		return nil
 	}
 	return c.Products
 }
 
-func (c *CreateProductsResponse) GetExtraProperties() map[string]interface{} {
+func (c *CreateOrUpdateProductsResponse) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *CreateProductsResponse) require(field *big.Int) {
+func (c *CreateOrUpdateProductsResponse) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
@@ -221,18 +223,18 @@ func (c *CreateProductsResponse) require(field *big.Int) {
 
 // SetProducts sets the Products field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateProductsResponse) SetProducts(products []*CreateProductsResponseProductsItem) {
+func (c *CreateOrUpdateProductsResponse) SetProducts(products []*CreateOrUpdateProductsResponseProductsItem) {
 	c.Products = products
-	c.require(createProductsResponseFieldProducts)
+	c.require(createOrUpdateProductsResponseFieldProducts)
 }
 
-func (c *CreateProductsResponse) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateProductsResponse
+func (c *CreateOrUpdateProductsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateOrUpdateProductsResponse
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = CreateProductsResponse(value)
+	*c = CreateOrUpdateProductsResponse(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -242,8 +244,8 @@ func (c *CreateProductsResponse) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (c *CreateProductsResponse) MarshalJSON() ([]byte, error) {
-	type embed CreateProductsResponse
+func (c *CreateOrUpdateProductsResponse) MarshalJSON() ([]byte, error) {
+	type embed CreateOrUpdateProductsResponse
 	var marshaler = struct {
 		embed
 	}{
@@ -253,7 +255,7 @@ func (c *CreateProductsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *CreateProductsResponse) String() string {
+func (c *CreateOrUpdateProductsResponse) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -269,19 +271,22 @@ func (c *CreateProductsResponse) String() string {
 }
 
 var (
-	createProductsResponseProductsItemFieldProduct   = big.NewInt(1 << 0)
-	createProductsResponseProductsItemFieldAction    = big.NewInt(1 << 1)
-	createProductsResponseProductsItemFieldCreatedID = big.NewInt(1 << 2)
-	createProductsResponseProductsItemFieldResult    = big.NewInt(1 << 3)
+	createOrUpdateProductsResponseProductsItemFieldProduct   = big.NewInt(1 << 0)
+	createOrUpdateProductsResponseProductsItemFieldAction    = big.NewInt(1 << 1)
+	createOrUpdateProductsResponseProductsItemFieldCreatedID = big.NewInt(1 << 2)
+	createOrUpdateProductsResponseProductsItemFieldUpdatedID = big.NewInt(1 << 3)
+	createOrUpdateProductsResponseProductsItemFieldResult    = big.NewInt(1 << 4)
 )
 
-type CreateProductsResponseProductsItem struct {
+type CreateOrUpdateProductsResponseProductsItem struct {
 	// The product identifier.
 	Product *string `json:"product,omitempty" url:"product,omitempty"`
-	// The action performed on the product.
+	// The action performed on the product, `product.create` or `product.update`.
 	Action *string `json:"action,omitempty" url:"action,omitempty"`
-	// The unique identifier for the created product.
+	// The unique identifier of the product. Present when `action` is `product.create`.
 	CreatedID *string `json:"created.id,omitempty" url:"created.id,omitempty"`
+	// The unique identifier of the product. Present when `action` is `product.update`.
+	UpdatedID *string `json:"updated.id,omitempty" url:"updated.id,omitempty"`
 	// The result of the action (e.g., success or error).
 	Result *string `json:"result,omitempty" url:"result,omitempty"`
 
@@ -292,42 +297,49 @@ type CreateProductsResponseProductsItem struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *CreateProductsResponseProductsItem) GetProduct() *string {
+func (c *CreateOrUpdateProductsResponseProductsItem) GetProduct() *string {
 	if c == nil {
 		return nil
 	}
 	return c.Product
 }
 
-func (c *CreateProductsResponseProductsItem) GetAction() *string {
+func (c *CreateOrUpdateProductsResponseProductsItem) GetAction() *string {
 	if c == nil {
 		return nil
 	}
 	return c.Action
 }
 
-func (c *CreateProductsResponseProductsItem) GetCreatedID() *string {
+func (c *CreateOrUpdateProductsResponseProductsItem) GetCreatedID() *string {
 	if c == nil {
 		return nil
 	}
 	return c.CreatedID
 }
 
-func (c *CreateProductsResponseProductsItem) GetResult() *string {
+func (c *CreateOrUpdateProductsResponseProductsItem) GetUpdatedID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.UpdatedID
+}
+
+func (c *CreateOrUpdateProductsResponseProductsItem) GetResult() *string {
 	if c == nil {
 		return nil
 	}
 	return c.Result
 }
 
-func (c *CreateProductsResponseProductsItem) GetExtraProperties() map[string]interface{} {
+func (c *CreateOrUpdateProductsResponseProductsItem) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *CreateProductsResponseProductsItem) require(field *big.Int) {
+func (c *CreateOrUpdateProductsResponseProductsItem) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
@@ -338,39 +350,46 @@ func (c *CreateProductsResponseProductsItem) require(field *big.Int) {
 
 // SetProduct sets the Product field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateProductsResponseProductsItem) SetProduct(product *string) {
+func (c *CreateOrUpdateProductsResponseProductsItem) SetProduct(product *string) {
 	c.Product = product
-	c.require(createProductsResponseProductsItemFieldProduct)
+	c.require(createOrUpdateProductsResponseProductsItemFieldProduct)
 }
 
 // SetAction sets the Action field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateProductsResponseProductsItem) SetAction(action *string) {
+func (c *CreateOrUpdateProductsResponseProductsItem) SetAction(action *string) {
 	c.Action = action
-	c.require(createProductsResponseProductsItemFieldAction)
+	c.require(createOrUpdateProductsResponseProductsItemFieldAction)
 }
 
 // SetCreatedID sets the CreatedID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateProductsResponseProductsItem) SetCreatedID(createdID *string) {
+func (c *CreateOrUpdateProductsResponseProductsItem) SetCreatedID(createdID *string) {
 	c.CreatedID = createdID
-	c.require(createProductsResponseProductsItemFieldCreatedID)
+	c.require(createOrUpdateProductsResponseProductsItemFieldCreatedID)
+}
+
+// SetUpdatedID sets the UpdatedID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateOrUpdateProductsResponseProductsItem) SetUpdatedID(updatedID *string) {
+	c.UpdatedID = updatedID
+	c.require(createOrUpdateProductsResponseProductsItemFieldUpdatedID)
 }
 
 // SetResult sets the Result field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateProductsResponseProductsItem) SetResult(result *string) {
+func (c *CreateOrUpdateProductsResponseProductsItem) SetResult(result *string) {
 	c.Result = result
-	c.require(createProductsResponseProductsItemFieldResult)
+	c.require(createOrUpdateProductsResponseProductsItemFieldResult)
 }
 
-func (c *CreateProductsResponseProductsItem) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateProductsResponseProductsItem
+func (c *CreateOrUpdateProductsResponseProductsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateOrUpdateProductsResponseProductsItem
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = CreateProductsResponseProductsItem(value)
+	*c = CreateOrUpdateProductsResponseProductsItem(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -380,8 +399,8 @@ func (c *CreateProductsResponseProductsItem) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (c *CreateProductsResponseProductsItem) MarshalJSON() ([]byte, error) {
-	type embed CreateProductsResponseProductsItem
+func (c *CreateOrUpdateProductsResponseProductsItem) MarshalJSON() ([]byte, error) {
+	type embed CreateOrUpdateProductsResponseProductsItem
 	var marshaler = struct {
 		embed
 	}{
@@ -391,7 +410,7 @@ func (c *CreateProductsResponseProductsItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *CreateProductsResponseProductsItem) String() string {
+func (c *CreateOrUpdateProductsResponseProductsItem) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -4500,7 +4519,7 @@ type TaxResult struct {
 	// Number of items evaluated in this group (pre-pagination).
 	TotalGroupItems *int `json:"totalGroupItems,omitempty" url:"totalGroupItems,omitempty"`
 	// One entry per requested item (aligned to the input order within the group).
-	Items []*TaxResultItemsItem `json:"items,omitempty" url:"items,omitempty"`
+	Items []*TaxResultItem `json:"items,omitempty" url:"items,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4537,7 +4556,7 @@ func (t *TaxResult) GetTotalGroupItems() *int {
 	return t.TotalGroupItems
 }
 
-func (t *TaxResult) GetItems() []*TaxResultItemsItem {
+func (t *TaxResult) GetItems() []*TaxResultItem {
 	if t == nil {
 		return nil
 	}
@@ -4590,7 +4609,7 @@ func (t *TaxResult) SetTotalGroupItems(totalGroupItems *int) {
 
 // SetItems sets the Items field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (t *TaxResult) SetItems(items []*TaxResultItemsItem) {
+func (t *TaxResult) SetItems(items []*TaxResultItem) {
 	t.Items = items
 	t.require(taxResultFieldItems)
 }
@@ -4638,13 +4657,27 @@ func (t *TaxResult) String() string {
 }
 
 var (
-	taxResultItemErrorFieldError = big.NewInt(1 << 0)
+	taxResultItemFieldProductPath      = big.NewInt(1 << 0)
+	taxResultItemFieldListPrice        = big.NewInt(1 << 1)
+	taxResultItemFieldListPriceDisplay = big.NewInt(1 << 2)
+	taxResultItemFieldTax              = big.NewInt(1 << 3)
+	taxResultItemFieldProductTotal     = big.NewInt(1 << 4)
+	taxResultItemFieldError            = big.NewInt(1 << 5)
 )
 
-// Error result for an item that could not be evaluated.
-type TaxResultItemError struct {
-	// Error payload when previewing the item failed.
-	Error *TaxResultItemErrorError `json:"error,omitempty" url:"error,omitempty"`
+// Per-item preview result. An item that was evaluated has `productPath`, the prices and `tax`;
+// an item that could not be evaluated has only `error`.
+type TaxResultItem struct {
+	// Product identifier/path provided in the request.
+	ProductPath *string `json:"productPath,omitempty" url:"productPath,omitempty"`
+	// Item price excluding tax when priceMode is GROSS (or base price used to compute tax).
+	ListPrice *float64 `json:"listPrice,omitempty" url:"listPrice,omitempty"`
+	// Localized display string for the list price.
+	ListPriceDisplay *string       `json:"listPriceDisplay,omitempty" url:"listPriceDisplay,omitempty"`
+	Tax              *TaxDetail    `json:"tax,omitempty" url:"tax,omitempty"`
+	ProductTotal     *ProductTotal `json:"productTotal,omitempty" url:"productTotal,omitempty"`
+	// Error payload when previewing the item failed. Present only on items that could not be evaluated.
+	Error *TaxResultItemError `json:"error,omitempty" url:"error,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4653,11 +4686,169 @@ type TaxResultItemError struct {
 	rawJSON         json.RawMessage
 }
 
-func (t *TaxResultItemError) GetError() *TaxResultItemErrorError {
+func (t *TaxResultItem) GetProductPath() *string {
+	if t == nil {
+		return nil
+	}
+	return t.ProductPath
+}
+
+func (t *TaxResultItem) GetListPrice() *float64 {
+	if t == nil {
+		return nil
+	}
+	return t.ListPrice
+}
+
+func (t *TaxResultItem) GetListPriceDisplay() *string {
+	if t == nil {
+		return nil
+	}
+	return t.ListPriceDisplay
+}
+
+func (t *TaxResultItem) GetTax() *TaxDetail {
+	if t == nil {
+		return nil
+	}
+	return t.Tax
+}
+
+func (t *TaxResultItem) GetProductTotal() *ProductTotal {
+	if t == nil {
+		return nil
+	}
+	return t.ProductTotal
+}
+
+func (t *TaxResultItem) GetError() *TaxResultItemError {
 	if t == nil {
 		return nil
 	}
 	return t.Error
+}
+
+func (t *TaxResultItem) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
+	return t.extraProperties
+}
+
+func (t *TaxResultItem) require(field *big.Int) {
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
+	}
+	next.Or(next, field)
+	t.explicitFields = next
+}
+
+// SetProductPath sets the ProductPath field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TaxResultItem) SetProductPath(productPath *string) {
+	t.ProductPath = productPath
+	t.require(taxResultItemFieldProductPath)
+}
+
+// SetListPrice sets the ListPrice field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TaxResultItem) SetListPrice(listPrice *float64) {
+	t.ListPrice = listPrice
+	t.require(taxResultItemFieldListPrice)
+}
+
+// SetListPriceDisplay sets the ListPriceDisplay field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TaxResultItem) SetListPriceDisplay(listPriceDisplay *string) {
+	t.ListPriceDisplay = listPriceDisplay
+	t.require(taxResultItemFieldListPriceDisplay)
+}
+
+// SetTax sets the Tax field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TaxResultItem) SetTax(tax *TaxDetail) {
+	t.Tax = tax
+	t.require(taxResultItemFieldTax)
+}
+
+// SetProductTotal sets the ProductTotal field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TaxResultItem) SetProductTotal(productTotal *ProductTotal) {
+	t.ProductTotal = productTotal
+	t.require(taxResultItemFieldProductTotal)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TaxResultItem) SetError(error_ *TaxResultItemError) {
+	t.Error = error_
+	t.require(taxResultItemFieldError)
+}
+
+func (t *TaxResultItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler TaxResultItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*t = TaxResultItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *t)
+	if err != nil {
+		return err
+	}
+	t.extraProperties = extraProperties
+	t.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (t *TaxResultItem) MarshalJSON() ([]byte, error) {
+	type embed TaxResultItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*t),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, t.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (t *TaxResultItem) String() string {
+	if t == nil {
+		return "<nil>"
+	}
+	if len(t.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(t); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", t)
+}
+
+var (
+	taxResultItemErrorFieldMessage = big.NewInt(1 << 0)
+)
+
+// Error payload when previewing the item failed. Present only on items that could not be evaluated.
+type TaxResultItemError struct {
+	// Human-readable error message.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (t *TaxResultItemError) GetMessage() *string {
+	if t == nil {
+		return nil
+	}
+	return t.Message
 }
 
 func (t *TaxResultItemError) GetExtraProperties() map[string]interface{} {
@@ -4676,11 +4867,11 @@ func (t *TaxResultItemError) require(field *big.Int) {
 	t.explicitFields = next
 }
 
-// SetError sets the Error field and marks it as non-optional;
+// SetMessage sets the Message field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (t *TaxResultItemError) SetError(error_ *TaxResultItemErrorError) {
-	t.Error = error_
-	t.require(taxResultItemErrorFieldError)
+func (t *TaxResultItemError) SetMessage(message *string) {
+	t.Message = message
+	t.require(taxResultItemErrorFieldMessage)
 }
 
 func (t *TaxResultItemError) UnmarshalJSON(data []byte) error {
@@ -4723,629 +4914,6 @@ func (t *TaxResultItemError) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", t)
-}
-
-var (
-	taxResultItemErrorErrorFieldMessage = big.NewInt(1 << 0)
-)
-
-// Error payload when previewing the item failed.
-type TaxResultItemErrorError struct {
-	// Human-readable error message.
-	Message *string `json:"message,omitempty" url:"message,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (t *TaxResultItemErrorError) GetMessage() *string {
-	if t == nil {
-		return nil
-	}
-	return t.Message
-}
-
-func (t *TaxResultItemErrorError) GetExtraProperties() map[string]interface{} {
-	if t == nil {
-		return nil
-	}
-	return t.extraProperties
-}
-
-func (t *TaxResultItemErrorError) require(field *big.Int) {
-	next := new(big.Int)
-	if t.explicitFields != nil {
-		next.Set(t.explicitFields)
-	}
-	next.Or(next, field)
-	t.explicitFields = next
-}
-
-// SetMessage sets the Message field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (t *TaxResultItemErrorError) SetMessage(message *string) {
-	t.Message = message
-	t.require(taxResultItemErrorErrorFieldMessage)
-}
-
-func (t *TaxResultItemErrorError) UnmarshalJSON(data []byte) error {
-	type unmarshaler TaxResultItemErrorError
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*t = TaxResultItemErrorError(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *t)
-	if err != nil {
-		return err
-	}
-	t.extraProperties = extraProperties
-	t.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (t *TaxResultItemErrorError) MarshalJSON() ([]byte, error) {
-	type embed TaxResultItemErrorError
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*t),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, t.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (t *TaxResultItemErrorError) String() string {
-	if t == nil {
-		return "<nil>"
-	}
-	if len(t.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(t); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", t)
-}
-
-var (
-	taxResultItemSuccessFieldProductPath      = big.NewInt(1 << 0)
-	taxResultItemSuccessFieldListPrice        = big.NewInt(1 << 1)
-	taxResultItemSuccessFieldListPriceDisplay = big.NewInt(1 << 2)
-	taxResultItemSuccessFieldTax              = big.NewInt(1 << 3)
-	taxResultItemSuccessFieldProductTotal     = big.NewInt(1 << 4)
-)
-
-// Successful per-item preview result.
-type TaxResultItemSuccess struct {
-	// Product identifier/path provided in the request.
-	ProductPath *string `json:"productPath,omitempty" url:"productPath,omitempty"`
-	// Item price excluding tax when priceMode is GROSS (or base price used to compute tax).
-	ListPrice *float64 `json:"listPrice,omitempty" url:"listPrice,omitempty"`
-	// Localized display string for the list price.
-	ListPriceDisplay *string       `json:"listPriceDisplay,omitempty" url:"listPriceDisplay,omitempty"`
-	Tax              *TaxDetail    `json:"tax,omitempty" url:"tax,omitempty"`
-	ProductTotal     *ProductTotal `json:"productTotal,omitempty" url:"productTotal,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (t *TaxResultItemSuccess) GetProductPath() *string {
-	if t == nil {
-		return nil
-	}
-	return t.ProductPath
-}
-
-func (t *TaxResultItemSuccess) GetListPrice() *float64 {
-	if t == nil {
-		return nil
-	}
-	return t.ListPrice
-}
-
-func (t *TaxResultItemSuccess) GetListPriceDisplay() *string {
-	if t == nil {
-		return nil
-	}
-	return t.ListPriceDisplay
-}
-
-func (t *TaxResultItemSuccess) GetTax() *TaxDetail {
-	if t == nil {
-		return nil
-	}
-	return t.Tax
-}
-
-func (t *TaxResultItemSuccess) GetProductTotal() *ProductTotal {
-	if t == nil {
-		return nil
-	}
-	return t.ProductTotal
-}
-
-func (t *TaxResultItemSuccess) GetExtraProperties() map[string]interface{} {
-	if t == nil {
-		return nil
-	}
-	return t.extraProperties
-}
-
-func (t *TaxResultItemSuccess) require(field *big.Int) {
-	next := new(big.Int)
-	if t.explicitFields != nil {
-		next.Set(t.explicitFields)
-	}
-	next.Or(next, field)
-	t.explicitFields = next
-}
-
-// SetProductPath sets the ProductPath field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (t *TaxResultItemSuccess) SetProductPath(productPath *string) {
-	t.ProductPath = productPath
-	t.require(taxResultItemSuccessFieldProductPath)
-}
-
-// SetListPrice sets the ListPrice field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (t *TaxResultItemSuccess) SetListPrice(listPrice *float64) {
-	t.ListPrice = listPrice
-	t.require(taxResultItemSuccessFieldListPrice)
-}
-
-// SetListPriceDisplay sets the ListPriceDisplay field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (t *TaxResultItemSuccess) SetListPriceDisplay(listPriceDisplay *string) {
-	t.ListPriceDisplay = listPriceDisplay
-	t.require(taxResultItemSuccessFieldListPriceDisplay)
-}
-
-// SetTax sets the Tax field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (t *TaxResultItemSuccess) SetTax(tax *TaxDetail) {
-	t.Tax = tax
-	t.require(taxResultItemSuccessFieldTax)
-}
-
-// SetProductTotal sets the ProductTotal field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (t *TaxResultItemSuccess) SetProductTotal(productTotal *ProductTotal) {
-	t.ProductTotal = productTotal
-	t.require(taxResultItemSuccessFieldProductTotal)
-}
-
-func (t *TaxResultItemSuccess) UnmarshalJSON(data []byte) error {
-	type unmarshaler TaxResultItemSuccess
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*t = TaxResultItemSuccess(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *t)
-	if err != nil {
-		return err
-	}
-	t.extraProperties = extraProperties
-	t.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (t *TaxResultItemSuccess) MarshalJSON() ([]byte, error) {
-	type embed TaxResultItemSuccess
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*t),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, t.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (t *TaxResultItemSuccess) String() string {
-	if t == nil {
-		return "<nil>"
-	}
-	if len(t.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(t); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", t)
-}
-
-type TaxResultItemsItem struct {
-	TaxResultItemSuccess *TaxResultItemSuccess
-	TaxResultItemError   *TaxResultItemError
-
-	typ string
-}
-
-func (t *TaxResultItemsItem) GetTaxResultItemSuccess() *TaxResultItemSuccess {
-	if t == nil {
-		return nil
-	}
-	return t.TaxResultItemSuccess
-}
-
-func (t *TaxResultItemsItem) GetTaxResultItemError() *TaxResultItemError {
-	if t == nil {
-		return nil
-	}
-	return t.TaxResultItemError
-}
-
-func (t *TaxResultItemsItem) UnmarshalJSON(data []byte) error {
-	if internal.MatchesObjectKeys(data, []string{"productPath", "listPrice", "listPriceDisplay", "tax", "productTotal"}, []string{}) {
-		valueTaxResultItemSuccess := new(TaxResultItemSuccess)
-		if err := json.Unmarshal(data, &valueTaxResultItemSuccess); err == nil {
-			t.typ = "TaxResultItemSuccess"
-			t.TaxResultItemSuccess = valueTaxResultItemSuccess
-			return nil
-		}
-	}
-	if internal.MatchesObjectKeys(data, []string{"error"}, []string{}) {
-		valueTaxResultItemError := new(TaxResultItemError)
-		if err := json.Unmarshal(data, &valueTaxResultItemError); err == nil {
-			t.typ = "TaxResultItemError"
-			t.TaxResultItemError = valueTaxResultItemError
-			return nil
-		}
-	}
-	valueTaxResultItemSuccess := new(TaxResultItemSuccess)
-	if err := json.Unmarshal(data, &valueTaxResultItemSuccess); err == nil {
-		t.typ = "TaxResultItemSuccess"
-		t.TaxResultItemSuccess = valueTaxResultItemSuccess
-		return nil
-	}
-	valueTaxResultItemError := new(TaxResultItemError)
-	if err := json.Unmarshal(data, &valueTaxResultItemError); err == nil {
-		t.typ = "TaxResultItemError"
-		t.TaxResultItemError = valueTaxResultItemError
-		return nil
-	}
-	return fmt.Errorf("%s cannot be deserialized as a %T", data, t)
-}
-
-func (t TaxResultItemsItem) MarshalJSON() ([]byte, error) {
-	if t.typ == "TaxResultItemSuccess" || t.TaxResultItemSuccess != nil {
-		return json.Marshal(t.TaxResultItemSuccess)
-	}
-	if t.typ == "TaxResultItemError" || t.TaxResultItemError != nil {
-		return json.Marshal(t.TaxResultItemError)
-	}
-	return nil, fmt.Errorf("type %T does not include a non-empty union type", t)
-}
-
-type TaxResultItemsItemVisitor interface {
-	VisitTaxResultItemSuccess(*TaxResultItemSuccess) error
-	VisitTaxResultItemError(*TaxResultItemError) error
-}
-
-func (t *TaxResultItemsItem) Accept(visitor TaxResultItemsItemVisitor) error {
-	if t.typ == "TaxResultItemSuccess" || t.TaxResultItemSuccess != nil {
-		return visitor.VisitTaxResultItemSuccess(t.TaxResultItemSuccess)
-	}
-	if t.typ == "TaxResultItemError" || t.TaxResultItemError != nil {
-		return visitor.VisitTaxResultItemError(t.TaxResultItemError)
-	}
-	return fmt.Errorf("type %T does not include a non-empty union type", t)
-}
-
-var (
-	updateProductsResponseFieldProducts = big.NewInt(1 << 0)
-)
-
-type UpdateProductsResponse struct {
-	// List of products with their update status.
-	Products []*UpdateProductsResponseProductsItem `json:"products,omitempty" url:"products,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (u *UpdateProductsResponse) GetProducts() []*UpdateProductsResponseProductsItem {
-	if u == nil {
-		return nil
-	}
-	return u.Products
-}
-
-func (u *UpdateProductsResponse) GetExtraProperties() map[string]interface{} {
-	if u == nil {
-		return nil
-	}
-	return u.extraProperties
-}
-
-func (u *UpdateProductsResponse) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetProducts sets the Products field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateProductsResponse) SetProducts(products []*UpdateProductsResponseProductsItem) {
-	u.Products = products
-	u.require(updateProductsResponseFieldProducts)
-}
-
-func (u *UpdateProductsResponse) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateProductsResponse
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*u = UpdateProductsResponse(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *u)
-	if err != nil {
-		return err
-	}
-	u.extraProperties = extraProperties
-	u.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (u *UpdateProductsResponse) MarshalJSON() ([]byte, error) {
-	type embed UpdateProductsResponse
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (u *UpdateProductsResponse) String() string {
-	if u == nil {
-		return "<nil>"
-	}
-	if len(u.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(u); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", u)
-}
-
-var (
-	updateProductsResponseProductsItemFieldProduct   = big.NewInt(1 << 0)
-	updateProductsResponseProductsItemFieldAction    = big.NewInt(1 << 1)
-	updateProductsResponseProductsItemFieldUpdatedID = big.NewInt(1 << 2)
-	updateProductsResponseProductsItemFieldResult    = big.NewInt(1 << 3)
-)
-
-type UpdateProductsResponseProductsItem struct {
-	// The product identifier.
-	Product *string `json:"product,omitempty" url:"product,omitempty"`
-	// The action performed on the product.
-	Action *string `json:"action,omitempty" url:"action,omitempty"`
-	// The unique identifier for the updated product.
-	UpdatedID *string `json:"updated.id,omitempty" url:"updated.id,omitempty"`
-	// The result of the action (e.g., success or error).
-	Result *string `json:"result,omitempty" url:"result,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (u *UpdateProductsResponseProductsItem) GetProduct() *string {
-	if u == nil {
-		return nil
-	}
-	return u.Product
-}
-
-func (u *UpdateProductsResponseProductsItem) GetAction() *string {
-	if u == nil {
-		return nil
-	}
-	return u.Action
-}
-
-func (u *UpdateProductsResponseProductsItem) GetUpdatedID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.UpdatedID
-}
-
-func (u *UpdateProductsResponseProductsItem) GetResult() *string {
-	if u == nil {
-		return nil
-	}
-	return u.Result
-}
-
-func (u *UpdateProductsResponseProductsItem) GetExtraProperties() map[string]interface{} {
-	if u == nil {
-		return nil
-	}
-	return u.extraProperties
-}
-
-func (u *UpdateProductsResponseProductsItem) require(field *big.Int) {
-	next := new(big.Int)
-	if u.explicitFields != nil {
-		next.Set(u.explicitFields)
-	}
-	next.Or(next, field)
-	u.explicitFields = next
-}
-
-// SetProduct sets the Product field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateProductsResponseProductsItem) SetProduct(product *string) {
-	u.Product = product
-	u.require(updateProductsResponseProductsItemFieldProduct)
-}
-
-// SetAction sets the Action field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateProductsResponseProductsItem) SetAction(action *string) {
-	u.Action = action
-	u.require(updateProductsResponseProductsItemFieldAction)
-}
-
-// SetUpdatedID sets the UpdatedID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateProductsResponseProductsItem) SetUpdatedID(updatedID *string) {
-	u.UpdatedID = updatedID
-	u.require(updateProductsResponseProductsItemFieldUpdatedID)
-}
-
-// SetResult sets the Result field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateProductsResponseProductsItem) SetResult(result *string) {
-	u.Result = result
-	u.require(updateProductsResponseProductsItemFieldResult)
-}
-
-func (u *UpdateProductsResponseProductsItem) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateProductsResponseProductsItem
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*u = UpdateProductsResponseProductsItem(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *u)
-	if err != nil {
-		return err
-	}
-	u.extraProperties = extraProperties
-	u.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (u *UpdateProductsResponseProductsItem) MarshalJSON() ([]byte, error) {
-	type embed UpdateProductsResponseProductsItem
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (u *UpdateProductsResponseProductsItem) String() string {
-	if u == nil {
-		return "<nil>"
-	}
-	if len(u.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(u); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", u)
-}
-
-type CreateOrUpdateProductsResponse struct {
-	CreateProductsResponse *CreateProductsResponse
-	UpdateProductsResponse *UpdateProductsResponse
-
-	typ string
-}
-
-func (c *CreateOrUpdateProductsResponse) GetCreateProductsResponse() *CreateProductsResponse {
-	if c == nil {
-		return nil
-	}
-	return c.CreateProductsResponse
-}
-
-func (c *CreateOrUpdateProductsResponse) GetUpdateProductsResponse() *UpdateProductsResponse {
-	if c == nil {
-		return nil
-	}
-	return c.UpdateProductsResponse
-}
-
-func (c *CreateOrUpdateProductsResponse) UnmarshalJSON(data []byte) error {
-	if internal.MatchesObjectKeys(data, []string{"products"}, []string{}) {
-		valueCreateProductsResponse := new(CreateProductsResponse)
-		if err := json.Unmarshal(data, &valueCreateProductsResponse); err == nil {
-			c.typ = "CreateProductsResponse"
-			c.CreateProductsResponse = valueCreateProductsResponse
-			return nil
-		}
-	}
-	if internal.MatchesObjectKeys(data, []string{"products"}, []string{}) {
-		valueUpdateProductsResponse := new(UpdateProductsResponse)
-		if err := json.Unmarshal(data, &valueUpdateProductsResponse); err == nil {
-			c.typ = "UpdateProductsResponse"
-			c.UpdateProductsResponse = valueUpdateProductsResponse
-			return nil
-		}
-	}
-	valueCreateProductsResponse := new(CreateProductsResponse)
-	if err := json.Unmarshal(data, &valueCreateProductsResponse); err == nil {
-		c.typ = "CreateProductsResponse"
-		c.CreateProductsResponse = valueCreateProductsResponse
-		return nil
-	}
-	valueUpdateProductsResponse := new(UpdateProductsResponse)
-	if err := json.Unmarshal(data, &valueUpdateProductsResponse); err == nil {
-		c.typ = "UpdateProductsResponse"
-		c.UpdateProductsResponse = valueUpdateProductsResponse
-		return nil
-	}
-	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
-}
-
-func (c CreateOrUpdateProductsResponse) MarshalJSON() ([]byte, error) {
-	if c.typ == "CreateProductsResponse" || c.CreateProductsResponse != nil {
-		return json.Marshal(c.CreateProductsResponse)
-	}
-	if c.typ == "UpdateProductsResponse" || c.UpdateProductsResponse != nil {
-		return json.Marshal(c.UpdateProductsResponse)
-	}
-	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
-}
-
-type CreateOrUpdateProductsResponseVisitor interface {
-	VisitCreateProductsResponse(*CreateProductsResponse) error
-	VisitUpdateProductsResponse(*UpdateProductsResponse) error
-}
-
-func (c *CreateOrUpdateProductsResponse) Accept(visitor CreateOrUpdateProductsResponseVisitor) error {
-	if c.typ == "CreateProductsResponse" || c.CreateProductsResponse != nil {
-		return visitor.VisitCreateProductsResponse(c.CreateProductsResponse)
-	}
-	if c.typ == "UpdateProductsResponse" || c.UpdateProductsResponse != nil {
-		return visitor.VisitUpdateProductsResponse(c.UpdateProductsResponse)
-	}
-	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
 var (

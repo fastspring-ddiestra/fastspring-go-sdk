@@ -267,10 +267,10 @@ func TestSettersMarkExplicitRetrieveProductsRequest(t *testing.T) {
 
 }
 
-func TestSettersCreateProductsResponse(t *testing.T) {
+func TestSettersCreateOrUpdateProductsResponse(t *testing.T) {
 	t.Run("SetProducts", func(t *testing.T) {
-		obj := &CreateProductsResponse{}
-		var fernTestValueProducts []*CreateProductsResponseProductsItem
+		obj := &CreateOrUpdateProductsResponse{}
+		var fernTestValueProducts []*CreateOrUpdateProductsResponseProductsItem
 		obj.SetProducts(fernTestValueProducts)
 		assert.Equal(t, fernTestValueProducts, obj.Products)
 		assert.NotNil(t, obj.explicitFields)
@@ -278,12 +278,12 @@ func TestSettersCreateProductsResponse(t *testing.T) {
 
 }
 
-func TestGettersCreateProductsResponse(t *testing.T) {
+func TestGettersCreateOrUpdateProductsResponse(t *testing.T) {
 	t.Run("GetProducts", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponse{}
-		var expected []*CreateProductsResponseProductsItem
+		obj := &CreateOrUpdateProductsResponse{}
+		var expected []*CreateOrUpdateProductsResponseProductsItem
 		obj.Products = expected
 
 		// Act & Assert
@@ -293,7 +293,7 @@ func TestGettersCreateProductsResponse(t *testing.T) {
 	t.Run("GetProducts_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponse{}
+		obj := &CreateOrUpdateProductsResponse{}
 		obj.Products = nil
 
 		// Act & Assert
@@ -302,7 +302,7 @@ func TestGettersCreateProductsResponse(t *testing.T) {
 
 	t.Run("GetProducts_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateProductsResponse
+		var obj *CreateOrUpdateProductsResponse
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -314,12 +314,12 @@ func TestGettersCreateProductsResponse(t *testing.T) {
 
 }
 
-func TestSettersMarkExplicitCreateProductsResponse(t *testing.T) {
+func TestSettersMarkExplicitCreateOrUpdateProductsResponse(t *testing.T) {
 	t.Run("SetProducts_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponse{}
-		var fernTestValueProducts []*CreateProductsResponseProductsItem
+		obj := &CreateOrUpdateProductsResponse{}
+		var fernTestValueProducts []*CreateOrUpdateProductsResponseProductsItem
 
 		// Act
 		obj.SetProducts(fernTestValueProducts)
@@ -348,9 +348,9 @@ func TestSettersMarkExplicitCreateProductsResponse(t *testing.T) {
 
 }
 
-func TestSettersCreateProductsResponseProductsItem(t *testing.T) {
+func TestSettersCreateOrUpdateProductsResponseProductsItem(t *testing.T) {
 	t.Run("SetProduct", func(t *testing.T) {
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var fernTestValueProduct *string
 		obj.SetProduct(fernTestValueProduct)
 		assert.Equal(t, fernTestValueProduct, obj.Product)
@@ -358,7 +358,7 @@ func TestSettersCreateProductsResponseProductsItem(t *testing.T) {
 	})
 
 	t.Run("SetAction", func(t *testing.T) {
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var fernTestValueAction *string
 		obj.SetAction(fernTestValueAction)
 		assert.Equal(t, fernTestValueAction, obj.Action)
@@ -366,15 +366,23 @@ func TestSettersCreateProductsResponseProductsItem(t *testing.T) {
 	})
 
 	t.Run("SetCreatedID", func(t *testing.T) {
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var fernTestValueCreatedID *string
 		obj.SetCreatedID(fernTestValueCreatedID)
 		assert.Equal(t, fernTestValueCreatedID, obj.CreatedID)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetUpdatedID", func(t *testing.T) {
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
+		var fernTestValueUpdatedID *string
+		obj.SetUpdatedID(fernTestValueUpdatedID)
+		assert.Equal(t, fernTestValueUpdatedID, obj.UpdatedID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetResult", func(t *testing.T) {
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var fernTestValueResult *string
 		obj.SetResult(fernTestValueResult)
 		assert.Equal(t, fernTestValueResult, obj.Result)
@@ -383,11 +391,11 @@ func TestSettersCreateProductsResponseProductsItem(t *testing.T) {
 
 }
 
-func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
+func TestGettersCreateOrUpdateProductsResponseProductsItem(t *testing.T) {
 	t.Run("GetProduct", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var expected *string
 		obj.Product = expected
 
@@ -398,7 +406,7 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 	t.Run("GetProduct_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		obj.Product = nil
 
 		// Act & Assert
@@ -407,7 +415,7 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 
 	t.Run("GetProduct_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateProductsResponseProductsItem
+		var obj *CreateOrUpdateProductsResponseProductsItem
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -420,7 +428,7 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 	t.Run("GetAction", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var expected *string
 		obj.Action = expected
 
@@ -431,7 +439,7 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 	t.Run("GetAction_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		obj.Action = nil
 
 		// Act & Assert
@@ -440,7 +448,7 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 
 	t.Run("GetAction_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateProductsResponseProductsItem
+		var obj *CreateOrUpdateProductsResponseProductsItem
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -453,7 +461,7 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 	t.Run("GetCreatedID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var expected *string
 		obj.CreatedID = expected
 
@@ -464,7 +472,7 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 	t.Run("GetCreatedID_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		obj.CreatedID = nil
 
 		// Act & Assert
@@ -473,7 +481,7 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 
 	t.Run("GetCreatedID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateProductsResponseProductsItem
+		var obj *CreateOrUpdateProductsResponseProductsItem
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -483,10 +491,43 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 		_ = obj.GetCreatedID() // Should return zero value
 	})
 
+	t.Run("GetUpdatedID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
+		var expected *string
+		obj.UpdatedID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetUpdatedID(), "getter should return the property value")
+	})
+
+	t.Run("GetUpdatedID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
+		obj.UpdatedID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetUpdatedID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetUpdatedID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateOrUpdateProductsResponseProductsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUpdatedID() // Should return zero value
+	})
+
 	t.Run("GetResult", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var expected *string
 		obj.Result = expected
 
@@ -497,7 +538,7 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 	t.Run("GetResult_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		obj.Result = nil
 
 		// Act & Assert
@@ -506,7 +547,7 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 
 	t.Run("GetResult_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateProductsResponseProductsItem
+		var obj *CreateOrUpdateProductsResponseProductsItem
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -518,11 +559,11 @@ func TestGettersCreateProductsResponseProductsItem(t *testing.T) {
 
 }
 
-func TestSettersMarkExplicitCreateProductsResponseProductsItem(t *testing.T) {
+func TestSettersMarkExplicitCreateOrUpdateProductsResponseProductsItem(t *testing.T) {
 	t.Run("SetProduct_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var fernTestValueProduct *string
 
 		// Act
@@ -553,7 +594,7 @@ func TestSettersMarkExplicitCreateProductsResponseProductsItem(t *testing.T) {
 	t.Run("SetAction_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var fernTestValueAction *string
 
 		// Act
@@ -584,7 +625,7 @@ func TestSettersMarkExplicitCreateProductsResponseProductsItem(t *testing.T) {
 	t.Run("SetCreatedID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var fernTestValueCreatedID *string
 
 		// Act
@@ -612,10 +653,41 @@ func TestSettersMarkExplicitCreateProductsResponseProductsItem(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetUpdatedID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
+		var fernTestValueUpdatedID *string
+
+		// Act
+		obj.SetUpdatedID(fernTestValueUpdatedID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetResult_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		var fernTestValueResult *string
 
 		// Act
@@ -8305,7 +8377,7 @@ func TestSettersTaxResult(t *testing.T) {
 
 	t.Run("SetItems", func(t *testing.T) {
 		obj := &TaxResult{}
-		var fernTestValueItems []*TaxResultItemsItem
+		var fernTestValueItems []*TaxResultItem
 		obj.SetItems(fernTestValueItems)
 		assert.Equal(t, fernTestValueItems, obj.Items)
 		assert.NotNil(t, obj.explicitFields)
@@ -8450,7 +8522,7 @@ func TestGettersTaxResult(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &TaxResult{}
-		var expected []*TaxResultItemsItem
+		var expected []*TaxResultItem
 		obj.Items = expected
 
 		// Act & Assert
@@ -8610,7 +8682,7 @@ func TestSettersMarkExplicitTaxResult(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &TaxResult{}
-		var fernTestValueItems []*TaxResultItemsItem
+		var fernTestValueItems []*TaxResultItem
 
 		// Act
 		obj.SetItems(fernTestValueItems)
@@ -8639,171 +8711,9 @@ func TestSettersMarkExplicitTaxResult(t *testing.T) {
 
 }
 
-func TestSettersTaxResultItemError(t *testing.T) {
-	t.Run("SetError", func(t *testing.T) {
-		obj := &TaxResultItemError{}
-		var fernTestValueError *TaxResultItemErrorError
-		obj.SetError(fernTestValueError)
-		assert.Equal(t, fernTestValueError, obj.Error)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersTaxResultItemError(t *testing.T) {
-	t.Run("GetError", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &TaxResultItemError{}
-		var expected *TaxResultItemErrorError
-		obj.Error = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetError(), "getter should return the property value")
-	})
-
-	t.Run("GetError_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &TaxResultItemError{}
-		obj.Error = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetError(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetError_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *TaxResultItemError
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetError() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitTaxResultItemError(t *testing.T) {
-	t.Run("SetError_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &TaxResultItemError{}
-		var fernTestValueError *TaxResultItemErrorError
-
-		// Act
-		obj.SetError(fernTestValueError)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersTaxResultItemErrorError(t *testing.T) {
-	t.Run("SetMessage", func(t *testing.T) {
-		obj := &TaxResultItemErrorError{}
-		var fernTestValueMessage *string
-		obj.SetMessage(fernTestValueMessage)
-		assert.Equal(t, fernTestValueMessage, obj.Message)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersTaxResultItemErrorError(t *testing.T) {
-	t.Run("GetMessage", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &TaxResultItemErrorError{}
-		var expected *string
-		obj.Message = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetMessage(), "getter should return the property value")
-	})
-
-	t.Run("GetMessage_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &TaxResultItemErrorError{}
-		obj.Message = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetMessage(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetMessage_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *TaxResultItemErrorError
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetMessage() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitTaxResultItemErrorError(t *testing.T) {
-	t.Run("SetMessage_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &TaxResultItemErrorError{}
-		var fernTestValueMessage *string
-
-		// Act
-		obj.SetMessage(fernTestValueMessage)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersTaxResultItemSuccess(t *testing.T) {
+func TestSettersTaxResultItem(t *testing.T) {
 	t.Run("SetProductPath", func(t *testing.T) {
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var fernTestValueProductPath *string
 		obj.SetProductPath(fernTestValueProductPath)
 		assert.Equal(t, fernTestValueProductPath, obj.ProductPath)
@@ -8811,7 +8721,7 @@ func TestSettersTaxResultItemSuccess(t *testing.T) {
 	})
 
 	t.Run("SetListPrice", func(t *testing.T) {
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var fernTestValueListPrice *float64
 		obj.SetListPrice(fernTestValueListPrice)
 		assert.Equal(t, fernTestValueListPrice, obj.ListPrice)
@@ -8819,7 +8729,7 @@ func TestSettersTaxResultItemSuccess(t *testing.T) {
 	})
 
 	t.Run("SetListPriceDisplay", func(t *testing.T) {
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var fernTestValueListPriceDisplay *string
 		obj.SetListPriceDisplay(fernTestValueListPriceDisplay)
 		assert.Equal(t, fernTestValueListPriceDisplay, obj.ListPriceDisplay)
@@ -8827,7 +8737,7 @@ func TestSettersTaxResultItemSuccess(t *testing.T) {
 	})
 
 	t.Run("SetTax", func(t *testing.T) {
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var fernTestValueTax *TaxDetail
 		obj.SetTax(fernTestValueTax)
 		assert.Equal(t, fernTestValueTax, obj.Tax)
@@ -8835,20 +8745,28 @@ func TestSettersTaxResultItemSuccess(t *testing.T) {
 	})
 
 	t.Run("SetProductTotal", func(t *testing.T) {
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var fernTestValueProductTotal *ProductTotal
 		obj.SetProductTotal(fernTestValueProductTotal)
 		assert.Equal(t, fernTestValueProductTotal, obj.ProductTotal)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetError", func(t *testing.T) {
+		obj := &TaxResultItem{}
+		var fernTestValueError *TaxResultItemError
+		obj.SetError(fernTestValueError)
+		assert.Equal(t, fernTestValueError, obj.Error)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
-func TestGettersTaxResultItemSuccess(t *testing.T) {
+func TestGettersTaxResultItem(t *testing.T) {
 	t.Run("GetProductPath", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var expected *string
 		obj.ProductPath = expected
 
@@ -8859,7 +8777,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 	t.Run("GetProductPath_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		obj.ProductPath = nil
 
 		// Act & Assert
@@ -8868,7 +8786,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 
 	t.Run("GetProductPath_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *TaxResultItemSuccess
+		var obj *TaxResultItem
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -8881,7 +8799,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 	t.Run("GetListPrice", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var expected *float64
 		obj.ListPrice = expected
 
@@ -8892,7 +8810,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 	t.Run("GetListPrice_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		obj.ListPrice = nil
 
 		// Act & Assert
@@ -8901,7 +8819,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 
 	t.Run("GetListPrice_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *TaxResultItemSuccess
+		var obj *TaxResultItem
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -8914,7 +8832,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 	t.Run("GetListPriceDisplay", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var expected *string
 		obj.ListPriceDisplay = expected
 
@@ -8925,7 +8843,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 	t.Run("GetListPriceDisplay_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		obj.ListPriceDisplay = nil
 
 		// Act & Assert
@@ -8934,7 +8852,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 
 	t.Run("GetListPriceDisplay_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *TaxResultItemSuccess
+		var obj *TaxResultItem
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -8947,7 +8865,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 	t.Run("GetTax", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var expected *TaxDetail
 		obj.Tax = expected
 
@@ -8958,7 +8876,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 	t.Run("GetTax_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		obj.Tax = nil
 
 		// Act & Assert
@@ -8967,7 +8885,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 
 	t.Run("GetTax_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *TaxResultItemSuccess
+		var obj *TaxResultItem
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -8980,7 +8898,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 	t.Run("GetProductTotal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var expected *ProductTotal
 		obj.ProductTotal = expected
 
@@ -8991,7 +8909,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 	t.Run("GetProductTotal_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		obj.ProductTotal = nil
 
 		// Act & Assert
@@ -9000,7 +8918,7 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 
 	t.Run("GetProductTotal_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *TaxResultItemSuccess
+		var obj *TaxResultItem
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -9010,13 +8928,46 @@ func TestGettersTaxResultItemSuccess(t *testing.T) {
 		_ = obj.GetProductTotal() // Should return zero value
 	})
 
+	t.Run("GetError", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TaxResultItem{}
+		var expected *TaxResultItemError
+		obj.Error = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetError(), "getter should return the property value")
+	})
+
+	t.Run("GetError_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TaxResultItem{}
+		obj.Error = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetError(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetError_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TaxResultItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetError() // Should return zero value
+	})
+
 }
 
-func TestSettersMarkExplicitTaxResultItemSuccess(t *testing.T) {
+func TestSettersMarkExplicitTaxResultItem(t *testing.T) {
 	t.Run("SetProductPath_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var fernTestValueProductPath *string
 
 		// Act
@@ -9047,7 +8998,7 @@ func TestSettersMarkExplicitTaxResultItemSuccess(t *testing.T) {
 	t.Run("SetListPrice_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var fernTestValueListPrice *float64
 
 		// Act
@@ -9078,7 +9029,7 @@ func TestSettersMarkExplicitTaxResultItemSuccess(t *testing.T) {
 	t.Run("SetListPriceDisplay_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var fernTestValueListPriceDisplay *string
 
 		// Act
@@ -9109,7 +9060,7 @@ func TestSettersMarkExplicitTaxResultItemSuccess(t *testing.T) {
 	t.Run("SetTax_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var fernTestValueTax *TaxDetail
 
 		// Act
@@ -9140,7 +9091,7 @@ func TestSettersMarkExplicitTaxResultItemSuccess(t *testing.T) {
 	t.Run("SetProductTotal_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemSuccess{}
+		obj := &TaxResultItem{}
 		var fernTestValueProductTotal *ProductTotal
 
 		// Act
@@ -9168,133 +9119,14 @@ func TestSettersMarkExplicitTaxResultItemSuccess(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-}
-
-func TestGettersTaxResultItemsItem(t *testing.T) {
-	t.Run("GetTaxResultItemSuccess", func(t *testing.T) {
+	t.Run("SetError_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &TaxResultItemsItem{}
-		var expected *TaxResultItemSuccess
-		obj.TaxResultItemSuccess = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTaxResultItemSuccess(), "getter should return the property value")
-	})
-
-	t.Run("GetTaxResultItemSuccess_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &TaxResultItemsItem{}
-		obj.TaxResultItemSuccess = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTaxResultItemSuccess(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTaxResultItemSuccess_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *TaxResultItemsItem
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTaxResultItemSuccess() // Should return zero value
-	})
-
-	t.Run("GetTaxResultItemError", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &TaxResultItemsItem{}
-		var expected *TaxResultItemError
-		obj.TaxResultItemError = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTaxResultItemError(), "getter should return the property value")
-	})
-
-	t.Run("GetTaxResultItemError_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &TaxResultItemsItem{}
-		obj.TaxResultItemError = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTaxResultItemError(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTaxResultItemError_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *TaxResultItemsItem
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTaxResultItemError() // Should return zero value
-	})
-
-}
-
-func TestSettersUpdateProductsResponse(t *testing.T) {
-	t.Run("SetProducts", func(t *testing.T) {
-		obj := &UpdateProductsResponse{}
-		var fernTestValueProducts []*UpdateProductsResponseProductsItem
-		obj.SetProducts(fernTestValueProducts)
-		assert.Equal(t, fernTestValueProducts, obj.Products)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersUpdateProductsResponse(t *testing.T) {
-	t.Run("GetProducts", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponse{}
-		var expected []*UpdateProductsResponseProductsItem
-		obj.Products = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetProducts(), "getter should return the property value")
-	})
-
-	t.Run("GetProducts_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponse{}
-		obj.Products = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetProducts(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetProducts_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateProductsResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetProducts() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitUpdateProductsResponse(t *testing.T) {
-	t.Run("SetProducts_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponse{}
-		var fernTestValueProducts []*UpdateProductsResponseProductsItem
+		obj := &TaxResultItem{}
+		var fernTestValueError *TaxResultItemError
 
 		// Act
-		obj.SetProducts(fernTestValueProducts)
+		obj.SetError(fernTestValueError)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -9320,185 +9152,62 @@ func TestSettersMarkExplicitUpdateProductsResponse(t *testing.T) {
 
 }
 
-func TestSettersUpdateProductsResponseProductsItem(t *testing.T) {
-	t.Run("SetProduct", func(t *testing.T) {
-		obj := &UpdateProductsResponseProductsItem{}
-		var fernTestValueProduct *string
-		obj.SetProduct(fernTestValueProduct)
-		assert.Equal(t, fernTestValueProduct, obj.Product)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetAction", func(t *testing.T) {
-		obj := &UpdateProductsResponseProductsItem{}
-		var fernTestValueAction *string
-		obj.SetAction(fernTestValueAction)
-		assert.Equal(t, fernTestValueAction, obj.Action)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetUpdatedID", func(t *testing.T) {
-		obj := &UpdateProductsResponseProductsItem{}
-		var fernTestValueUpdatedID *string
-		obj.SetUpdatedID(fernTestValueUpdatedID)
-		assert.Equal(t, fernTestValueUpdatedID, obj.UpdatedID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetResult", func(t *testing.T) {
-		obj := &UpdateProductsResponseProductsItem{}
-		var fernTestValueResult *string
-		obj.SetResult(fernTestValueResult)
-		assert.Equal(t, fernTestValueResult, obj.Result)
+func TestSettersTaxResultItemError(t *testing.T) {
+	t.Run("SetMessage", func(t *testing.T) {
+		obj := &TaxResultItemError{}
+		var fernTestValueMessage *string
+		obj.SetMessage(fernTestValueMessage)
+		assert.Equal(t, fernTestValueMessage, obj.Message)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 }
 
-func TestGettersUpdateProductsResponseProductsItem(t *testing.T) {
-	t.Run("GetProduct", func(t *testing.T) {
+func TestGettersTaxResultItemError(t *testing.T) {
+	t.Run("GetMessage", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
+		obj := &TaxResultItemError{}
 		var expected *string
-		obj.Product = expected
+		obj.Message = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetProduct(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetMessage(), "getter should return the property value")
 	})
 
-	t.Run("GetProduct_NilValue", func(t *testing.T) {
+	t.Run("GetMessage_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-		obj.Product = nil
+		obj := &TaxResultItemError{}
+		obj.Message = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetProduct(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetMessage(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetProduct_NilReceiver", func(t *testing.T) {
+	t.Run("GetMessage_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *UpdateProductsResponseProductsItem
+		var obj *TaxResultItemError
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetProduct() // Should return zero value
-	})
-
-	t.Run("GetAction", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-		var expected *string
-		obj.Action = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetAction(), "getter should return the property value")
-	})
-
-	t.Run("GetAction_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-		obj.Action = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetAction(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetAction_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateProductsResponseProductsItem
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetAction() // Should return zero value
-	})
-
-	t.Run("GetUpdatedID", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-		var expected *string
-		obj.UpdatedID = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetUpdatedID(), "getter should return the property value")
-	})
-
-	t.Run("GetUpdatedID_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-		obj.UpdatedID = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetUpdatedID(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetUpdatedID_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateProductsResponseProductsItem
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetUpdatedID() // Should return zero value
-	})
-
-	t.Run("GetResult", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-		var expected *string
-		obj.Result = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetResult(), "getter should return the property value")
-	})
-
-	t.Run("GetResult_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-		obj.Result = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetResult(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetResult_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateProductsResponseProductsItem
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetResult() // Should return zero value
+		_ = obj.GetMessage() // Should return zero value
 	})
 
 }
 
-func TestSettersMarkExplicitUpdateProductsResponseProductsItem(t *testing.T) {
-	t.Run("SetProduct_MarksExplicit", func(t *testing.T) {
+func TestSettersMarkExplicitTaxResultItemError(t *testing.T) {
+	t.Run("SetMessage_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-		var fernTestValueProduct *string
+		obj := &TaxResultItemError{}
+		var fernTestValueMessage *string
 
 		// Act
-		obj.SetProduct(fernTestValueProduct)
+		obj.SetMessage(fernTestValueMessage)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -9520,168 +9229,6 @@ func TestSettersMarkExplicitUpdateProductsResponseProductsItem(t *testing.T) {
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetAction_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-		var fernTestValueAction *string
-
-		// Act
-		obj.SetAction(fernTestValueAction)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetUpdatedID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-		var fernTestValueUpdatedID *string
-
-		// Act
-		obj.SetUpdatedID(fernTestValueUpdatedID)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetResult_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-		var fernTestValueResult *string
-
-		// Act
-		obj.SetResult(fernTestValueResult)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestGettersCreateOrUpdateProductsResponse(t *testing.T) {
-	t.Run("GetCreateProductsResponse", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CreateOrUpdateProductsResponse{}
-		var expected *CreateProductsResponse
-		obj.CreateProductsResponse = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCreateProductsResponse(), "getter should return the property value")
-	})
-
-	t.Run("GetCreateProductsResponse_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CreateOrUpdateProductsResponse{}
-		obj.CreateProductsResponse = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetCreateProductsResponse(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetCreateProductsResponse_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CreateOrUpdateProductsResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCreateProductsResponse() // Should return zero value
-	})
-
-	t.Run("GetUpdateProductsResponse", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CreateOrUpdateProductsResponse{}
-		var expected *UpdateProductsResponse
-		obj.UpdateProductsResponse = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetUpdateProductsResponse(), "getter should return the property value")
-	})
-
-	t.Run("GetUpdateProductsResponse_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &CreateOrUpdateProductsResponse{}
-		obj.UpdateProductsResponse = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetUpdateProductsResponse(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetUpdateProductsResponse_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *CreateOrUpdateProductsResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetUpdateProductsResponse() // Should return zero value
 	})
 
 }
@@ -13694,11 +13241,11 @@ func TestSettersMarkExplicitCreateoneormorenewproductsRequestProductsItemPricing
 
 }
 
-func TestJSONMarshalingCreateProductsResponse(t *testing.T) {
+func TestJSONMarshalingCreateOrUpdateProductsResponse(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponse{}
+		obj := &CreateOrUpdateProductsResponse{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -13707,31 +13254,31 @@ func TestJSONMarshalingCreateProductsResponse(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled CreateProductsResponse
+		var unmarshaled CreateOrUpdateProductsResponse
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj CreateProductsResponse
+		var obj CreateOrUpdateProductsResponse
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj CreateProductsResponse
+		var obj CreateOrUpdateProductsResponse
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
 }
 
-func TestJSONMarshalingCreateProductsResponseProductsItem(t *testing.T) {
+func TestJSONMarshalingCreateOrUpdateProductsResponseProductsItem(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -13740,21 +13287,21 @@ func TestJSONMarshalingCreateProductsResponseProductsItem(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled CreateProductsResponseProductsItem
+		var unmarshaled CreateOrUpdateProductsResponseProductsItem
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj CreateProductsResponseProductsItem
+		var obj CreateOrUpdateProductsResponseProductsItem
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj CreateProductsResponseProductsItem
+		var obj CreateOrUpdateProductsResponseProductsItem
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -15278,6 +14825,39 @@ func TestJSONMarshalingTaxResult(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingTaxResultItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TaxResultItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled TaxResultItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj TaxResultItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj TaxResultItem
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingTaxResultItemError(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -15306,138 +14886,6 @@ func TestJSONMarshalingTaxResultItemError(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj TaxResultItemError
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingTaxResultItemErrorError(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &TaxResultItemErrorError{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled TaxResultItemErrorError
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj TaxResultItemErrorError
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj TaxResultItemErrorError
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingTaxResultItemSuccess(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &TaxResultItemSuccess{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled TaxResultItemSuccess
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj TaxResultItemSuccess
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj TaxResultItemSuccess
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingUpdateProductsResponse(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponse{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled UpdateProductsResponse
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj UpdateProductsResponse
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj UpdateProductsResponse
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingUpdateProductsResponseProductsItem(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateProductsResponseProductsItem{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled UpdateProductsResponseProductsItem
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj UpdateProductsResponseProductsItem
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj UpdateProductsResponseProductsItem
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -15488,33 +14936,33 @@ func TestOptionalNullableRoundTripGetProductsByPthProductsItem(t *testing.T) {
 	})
 }
 
-func TestStringCreateProductsResponse(t *testing.T) {
+func TestStringCreateOrUpdateProductsResponse(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &CreateProductsResponse{}
+		obj := &CreateOrUpdateProductsResponse{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateProductsResponse
+		var obj *CreateOrUpdateProductsResponse
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
 }
 
-func TestStringCreateProductsResponseProductsItem(t *testing.T) {
+func TestStringCreateOrUpdateProductsResponseProductsItem(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateProductsResponseProductsItem
+		var obj *CreateOrUpdateProductsResponseProductsItem
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -16256,6 +15704,22 @@ func TestStringTaxResult(t *testing.T) {
 	})
 }
 
+func TestStringTaxResultItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &TaxResultItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TaxResultItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringTaxResultItemError(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -16267,70 +15731,6 @@ func TestStringTaxResultItemError(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *TaxResultItemError
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringTaxResultItemErrorError(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &TaxResultItemErrorError{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *TaxResultItemErrorError
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringTaxResultItemSuccess(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &TaxResultItemSuccess{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *TaxResultItemSuccess
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringUpdateProductsResponse(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &UpdateProductsResponse{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateProductsResponse
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringUpdateProductsResponseProductsItem(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &UpdateProductsResponseProductsItem{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateProductsResponseProductsItem
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -16975,10 +16375,10 @@ func TestEnumGetProductsByPthProductsItemVisibility(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesCreateProductsResponse(t *testing.T) {
+func TestExtraPropertiesCreateOrUpdateProductsResponse(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &CreateProductsResponse{}
+		obj := &CreateOrUpdateProductsResponse{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -16992,16 +16392,16 @@ func TestExtraPropertiesCreateProductsResponse(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateProductsResponse
+		var obj *CreateOrUpdateProductsResponse
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
 }
 
-func TestExtraPropertiesCreateProductsResponseProductsItem(t *testing.T) {
+func TestExtraPropertiesCreateOrUpdateProductsResponseProductsItem(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &CreateProductsResponseProductsItem{}
+		obj := &CreateOrUpdateProductsResponseProductsItem{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -17015,7 +16415,7 @@ func TestExtraPropertiesCreateProductsResponseProductsItem(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *CreateProductsResponseProductsItem
+		var obj *CreateOrUpdateProductsResponseProductsItem
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -18079,6 +17479,29 @@ func TestExtraPropertiesTaxResult(t *testing.T) {
 	})
 }
 
+func TestExtraPropertiesTaxResultItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &TaxResultItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TaxResultItem
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesTaxResultItemError(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -18097,98 +17520,6 @@ func TestExtraPropertiesTaxResultItemError(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *TaxResultItemError
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesTaxResultItemErrorError(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &TaxResultItemErrorError{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *TaxResultItemErrorError
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesTaxResultItemSuccess(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &TaxResultItemSuccess{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *TaxResultItemSuccess
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesUpdateProductsResponse(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &UpdateProductsResponse{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateProductsResponse
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesUpdateProductsResponseProductsItem(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &UpdateProductsResponseProductsItem{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateProductsResponseProductsItem
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

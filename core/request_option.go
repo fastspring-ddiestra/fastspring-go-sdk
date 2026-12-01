@@ -59,7 +59,12 @@ func (r *RequestOptions) ToHeader() http.Header {
 }
 
 func (r *RequestOptions) cloneHeader() http.Header {
-	return r.HTTPHeader.Clone()
+	headers := r.HTTPHeader.Clone()
+	headers.Set("X-Fern-Language", "Go")
+	headers.Set("X-Fern-SDK-Name", "github.com/fastspring-ddiestra/fastspring-go-sdk")
+	headers.Set("X-Fern-SDK-Version", "v1.1.0")
+	headers.Set("User-Agent", "github.com/fastspring-ddiestra/fastspring-go-sdk/1.1.0")
+	return headers
 }
 
 // BaseURLOption implements the RequestOption interface.

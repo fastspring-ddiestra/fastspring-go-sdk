@@ -1394,353 +1394,6 @@ func (c CancelReasonName) Ptr() *CancelReasonName {
 }
 
 var (
-	cancelSurveyReasonsResponseFieldLanguage     = big.NewInt(1 << 0)
-	cancelSurveyReasonsResponseFieldSite         = big.NewInt(1 << 1)
-	cancelSurveyReasonsResponseFieldSubscription = big.NewInt(1 << 2)
-	cancelSurveyReasonsResponseFieldReasons      = big.NewInt(1 << 3)
-)
-
-// Response containing available cancel reasons for an active subscription.
-type CancelSurveyReasonsResponse struct {
-	// Language code used for localized reason fields.
-	Language *string `json:"language,omitempty" url:"language,omitempty"`
-	// Site identifier for the subscription.
-	Site *string `json:"site,omitempty" url:"site,omitempty"`
-	// Subscription and product metadata.
-	Subscription *CancelSurveyReasonsResponseSubscription `json:"subscription,omitempty" url:"subscription,omitempty"`
-	// List of cancel reasons configured for this subscription.
-	Reasons []*CancelReason `json:"reasons" url:"reasons"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *CancelSurveyReasonsResponse) GetLanguage() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Language
-}
-
-func (c *CancelSurveyReasonsResponse) GetSite() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Site
-}
-
-func (c *CancelSurveyReasonsResponse) GetSubscription() *CancelSurveyReasonsResponseSubscription {
-	if c == nil {
-		return nil
-	}
-	return c.Subscription
-}
-
-func (c *CancelSurveyReasonsResponse) GetReasons() []*CancelReason {
-	if c == nil {
-		return nil
-	}
-	return c.Reasons
-}
-
-func (c *CancelSurveyReasonsResponse) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *CancelSurveyReasonsResponse) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetLanguage sets the Language field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyReasonsResponse) SetLanguage(language *string) {
-	c.Language = language
-	c.require(cancelSurveyReasonsResponseFieldLanguage)
-}
-
-// SetSite sets the Site field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyReasonsResponse) SetSite(site *string) {
-	c.Site = site
-	c.require(cancelSurveyReasonsResponseFieldSite)
-}
-
-// SetSubscription sets the Subscription field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyReasonsResponse) SetSubscription(subscription *CancelSurveyReasonsResponseSubscription) {
-	c.Subscription = subscription
-	c.require(cancelSurveyReasonsResponseFieldSubscription)
-}
-
-// SetReasons sets the Reasons field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyReasonsResponse) SetReasons(reasons []*CancelReason) {
-	c.Reasons = reasons
-	c.require(cancelSurveyReasonsResponseFieldReasons)
-}
-
-func (c *CancelSurveyReasonsResponse) UnmarshalJSON(data []byte) error {
-	type unmarshaler CancelSurveyReasonsResponse
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = CancelSurveyReasonsResponse(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *CancelSurveyReasonsResponse) MarshalJSON() ([]byte, error) {
-	type embed CancelSurveyReasonsResponse
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *CancelSurveyReasonsResponse) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
-var (
-	cancelSurveyReasonsResponseSubscriptionFieldSubscriptionID = big.NewInt(1 << 0)
-	cancelSurveyReasonsResponseSubscriptionFieldProduct        = big.NewInt(1 << 1)
-)
-
-// Subscription and product metadata.
-type CancelSurveyReasonsResponseSubscription struct {
-	// Unique identifier of the subscription.
-	SubscriptionID *string                                         `json:"subscriptionId,omitempty" url:"subscriptionId,omitempty"`
-	Product        *CancelSurveyReasonsResponseSubscriptionProduct `json:"product,omitempty" url:"product,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *CancelSurveyReasonsResponseSubscription) GetSubscriptionID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.SubscriptionID
-}
-
-func (c *CancelSurveyReasonsResponseSubscription) GetProduct() *CancelSurveyReasonsResponseSubscriptionProduct {
-	if c == nil {
-		return nil
-	}
-	return c.Product
-}
-
-func (c *CancelSurveyReasonsResponseSubscription) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *CancelSurveyReasonsResponseSubscription) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetSubscriptionID sets the SubscriptionID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyReasonsResponseSubscription) SetSubscriptionID(subscriptionID *string) {
-	c.SubscriptionID = subscriptionID
-	c.require(cancelSurveyReasonsResponseSubscriptionFieldSubscriptionID)
-}
-
-// SetProduct sets the Product field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyReasonsResponseSubscription) SetProduct(product *CancelSurveyReasonsResponseSubscriptionProduct) {
-	c.Product = product
-	c.require(cancelSurveyReasonsResponseSubscriptionFieldProduct)
-}
-
-func (c *CancelSurveyReasonsResponseSubscription) UnmarshalJSON(data []byte) error {
-	type unmarshaler CancelSurveyReasonsResponseSubscription
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = CancelSurveyReasonsResponseSubscription(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *CancelSurveyReasonsResponseSubscription) MarshalJSON() ([]byte, error) {
-	type embed CancelSurveyReasonsResponseSubscription
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *CancelSurveyReasonsResponseSubscription) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
-var (
-	cancelSurveyReasonsResponseSubscriptionProductFieldPath        = big.NewInt(1 << 0)
-	cancelSurveyReasonsResponseSubscriptionProductFieldDisplayName = big.NewInt(1 << 1)
-)
-
-type CancelSurveyReasonsResponseSubscriptionProduct struct {
-	// Unique identifier to reference a specific product, also known as the product path ID.
-	Path *string `json:"path,omitempty" url:"path,omitempty"`
-	// Display name of the product.
-	DisplayName *string `json:"displayName,omitempty" url:"displayName,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *CancelSurveyReasonsResponseSubscriptionProduct) GetPath() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Path
-}
-
-func (c *CancelSurveyReasonsResponseSubscriptionProduct) GetDisplayName() *string {
-	if c == nil {
-		return nil
-	}
-	return c.DisplayName
-}
-
-func (c *CancelSurveyReasonsResponseSubscriptionProduct) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *CancelSurveyReasonsResponseSubscriptionProduct) require(field *big.Int) {
-	next := new(big.Int)
-	if c.explicitFields != nil {
-		next.Set(c.explicitFields)
-	}
-	next.Or(next, field)
-	c.explicitFields = next
-}
-
-// SetPath sets the Path field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyReasonsResponseSubscriptionProduct) SetPath(path *string) {
-	c.Path = path
-	c.require(cancelSurveyReasonsResponseSubscriptionProductFieldPath)
-}
-
-// SetDisplayName sets the DisplayName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyReasonsResponseSubscriptionProduct) SetDisplayName(displayName *string) {
-	c.DisplayName = displayName
-	c.require(cancelSurveyReasonsResponseSubscriptionProductFieldDisplayName)
-}
-
-func (c *CancelSurveyReasonsResponseSubscriptionProduct) UnmarshalJSON(data []byte) error {
-	type unmarshaler CancelSurveyReasonsResponseSubscriptionProduct
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = CancelSurveyReasonsResponseSubscriptionProduct(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *CancelSurveyReasonsResponseSubscriptionProduct) MarshalJSON() ([]byte, error) {
-	type embed CancelSurveyReasonsResponseSubscriptionProduct
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *CancelSurveyReasonsResponseSubscriptionProduct) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
-var (
 	cancelSurveyRecordFieldReasonID     = big.NewInt(1 << 0)
 	cancelSurveyRecordFieldName         = big.NewInt(1 << 1)
 	cancelSurveyRecordFieldDisplayName  = big.NewInt(1 << 2)
@@ -1914,21 +1567,26 @@ func (c *CancelSurveyRecord) String() string {
 }
 
 var (
-	cancelSurveyRecordedResponseFieldLanguage     = big.NewInt(1 << 0)
-	cancelSurveyRecordedResponseFieldSite         = big.NewInt(1 << 1)
-	cancelSurveyRecordedResponseFieldSubscription = big.NewInt(1 << 2)
-	cancelSurveyRecordedResponseFieldCancelSurvey = big.NewInt(1 << 3)
+	cancelSurveyResponseFieldLanguage     = big.NewInt(1 << 0)
+	cancelSurveyResponseFieldSite         = big.NewInt(1 << 1)
+	cancelSurveyResponseFieldSubscription = big.NewInt(1 << 2)
+	cancelSurveyResponseFieldReasons      = big.NewInt(1 << 3)
+	cancelSurveyResponseFieldCancelSurvey = big.NewInt(1 << 4)
 )
 
-// Response containing cancel survey details for a previously canceled subscription.
-type CancelSurveyRecordedResponse struct {
-	// Language code used when the cancel survey was submitted.
+// Cancel survey state of a subscription. For an active subscription the response has `reasons`
+// (the cancel reasons to display); for a subscription that was already canceled it has
+// `cancelSurvey` (the reason and feedback recorded at cancellation) instead.
+type CancelSurveyResponse struct {
+	// Language code used for localized reason fields, or used when the cancel survey was submitted.
 	Language *string `json:"language,omitempty" url:"language,omitempty"`
 	// Site identifier for the subscription.
 	Site *string `json:"site,omitempty" url:"site,omitempty"`
 	// Subscription and product metadata.
-	Subscription *CancelSurveyRecordedResponseSubscription `json:"subscription,omitempty" url:"subscription,omitempty"`
-	CancelSurvey *CancelSurveyRecord                       `json:"cancelSurvey" url:"cancelSurvey"`
+	Subscription *CancelSurveyResponseSubscription `json:"subscription,omitempty" url:"subscription,omitempty"`
+	// List of cancel reasons configured for this subscription. Present only when the subscription is active.
+	Reasons      []*CancelReason     `json:"reasons,omitempty" url:"reasons,omitempty"`
+	CancelSurvey *CancelSurveyRecord `json:"cancelSurvey,omitempty" url:"cancelSurvey,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1937,42 +1595,49 @@ type CancelSurveyRecordedResponse struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *CancelSurveyRecordedResponse) GetLanguage() *string {
+func (c *CancelSurveyResponse) GetLanguage() *string {
 	if c == nil {
 		return nil
 	}
 	return c.Language
 }
 
-func (c *CancelSurveyRecordedResponse) GetSite() *string {
+func (c *CancelSurveyResponse) GetSite() *string {
 	if c == nil {
 		return nil
 	}
 	return c.Site
 }
 
-func (c *CancelSurveyRecordedResponse) GetSubscription() *CancelSurveyRecordedResponseSubscription {
+func (c *CancelSurveyResponse) GetSubscription() *CancelSurveyResponseSubscription {
 	if c == nil {
 		return nil
 	}
 	return c.Subscription
 }
 
-func (c *CancelSurveyRecordedResponse) GetCancelSurvey() *CancelSurveyRecord {
+func (c *CancelSurveyResponse) GetReasons() []*CancelReason {
+	if c == nil {
+		return nil
+	}
+	return c.Reasons
+}
+
+func (c *CancelSurveyResponse) GetCancelSurvey() *CancelSurveyRecord {
 	if c == nil {
 		return nil
 	}
 	return c.CancelSurvey
 }
 
-func (c *CancelSurveyRecordedResponse) GetExtraProperties() map[string]interface{} {
+func (c *CancelSurveyResponse) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *CancelSurveyRecordedResponse) require(field *big.Int) {
+func (c *CancelSurveyResponse) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
@@ -1983,39 +1648,46 @@ func (c *CancelSurveyRecordedResponse) require(field *big.Int) {
 
 // SetLanguage sets the Language field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyRecordedResponse) SetLanguage(language *string) {
+func (c *CancelSurveyResponse) SetLanguage(language *string) {
 	c.Language = language
-	c.require(cancelSurveyRecordedResponseFieldLanguage)
+	c.require(cancelSurveyResponseFieldLanguage)
 }
 
 // SetSite sets the Site field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyRecordedResponse) SetSite(site *string) {
+func (c *CancelSurveyResponse) SetSite(site *string) {
 	c.Site = site
-	c.require(cancelSurveyRecordedResponseFieldSite)
+	c.require(cancelSurveyResponseFieldSite)
 }
 
 // SetSubscription sets the Subscription field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyRecordedResponse) SetSubscription(subscription *CancelSurveyRecordedResponseSubscription) {
+func (c *CancelSurveyResponse) SetSubscription(subscription *CancelSurveyResponseSubscription) {
 	c.Subscription = subscription
-	c.require(cancelSurveyRecordedResponseFieldSubscription)
+	c.require(cancelSurveyResponseFieldSubscription)
+}
+
+// SetReasons sets the Reasons field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CancelSurveyResponse) SetReasons(reasons []*CancelReason) {
+	c.Reasons = reasons
+	c.require(cancelSurveyResponseFieldReasons)
 }
 
 // SetCancelSurvey sets the CancelSurvey field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyRecordedResponse) SetCancelSurvey(cancelSurvey *CancelSurveyRecord) {
+func (c *CancelSurveyResponse) SetCancelSurvey(cancelSurvey *CancelSurveyRecord) {
 	c.CancelSurvey = cancelSurvey
-	c.require(cancelSurveyRecordedResponseFieldCancelSurvey)
+	c.require(cancelSurveyResponseFieldCancelSurvey)
 }
 
-func (c *CancelSurveyRecordedResponse) UnmarshalJSON(data []byte) error {
-	type unmarshaler CancelSurveyRecordedResponse
+func (c *CancelSurveyResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CancelSurveyResponse
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = CancelSurveyRecordedResponse(value)
+	*c = CancelSurveyResponse(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -2025,8 +1697,8 @@ func (c *CancelSurveyRecordedResponse) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (c *CancelSurveyRecordedResponse) MarshalJSON() ([]byte, error) {
-	type embed CancelSurveyRecordedResponse
+func (c *CancelSurveyResponse) MarshalJSON() ([]byte, error) {
+	type embed CancelSurveyResponse
 	var marshaler = struct {
 		embed
 	}{
@@ -2036,7 +1708,7 @@ func (c *CancelSurveyRecordedResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *CancelSurveyRecordedResponse) String() string {
+func (c *CancelSurveyResponse) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -2052,15 +1724,15 @@ func (c *CancelSurveyRecordedResponse) String() string {
 }
 
 var (
-	cancelSurveyRecordedResponseSubscriptionFieldSubscriptionID = big.NewInt(1 << 0)
-	cancelSurveyRecordedResponseSubscriptionFieldProduct        = big.NewInt(1 << 1)
+	cancelSurveyResponseSubscriptionFieldSubscriptionID = big.NewInt(1 << 0)
+	cancelSurveyResponseSubscriptionFieldProduct        = big.NewInt(1 << 1)
 )
 
 // Subscription and product metadata.
-type CancelSurveyRecordedResponseSubscription struct {
-	// Unique ID of the subscription.
-	SubscriptionID *string                                          `json:"subscriptionId,omitempty" url:"subscriptionId,omitempty"`
-	Product        *CancelSurveyRecordedResponseSubscriptionProduct `json:"product,omitempty" url:"product,omitempty"`
+type CancelSurveyResponseSubscription struct {
+	// Unique identifier of the subscription.
+	SubscriptionID *string                                  `json:"subscriptionId,omitempty" url:"subscriptionId,omitempty"`
+	Product        *CancelSurveyResponseSubscriptionProduct `json:"product,omitempty" url:"product,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -2069,28 +1741,28 @@ type CancelSurveyRecordedResponseSubscription struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *CancelSurveyRecordedResponseSubscription) GetSubscriptionID() *string {
+func (c *CancelSurveyResponseSubscription) GetSubscriptionID() *string {
 	if c == nil {
 		return nil
 	}
 	return c.SubscriptionID
 }
 
-func (c *CancelSurveyRecordedResponseSubscription) GetProduct() *CancelSurveyRecordedResponseSubscriptionProduct {
+func (c *CancelSurveyResponseSubscription) GetProduct() *CancelSurveyResponseSubscriptionProduct {
 	if c == nil {
 		return nil
 	}
 	return c.Product
 }
 
-func (c *CancelSurveyRecordedResponseSubscription) GetExtraProperties() map[string]interface{} {
+func (c *CancelSurveyResponseSubscription) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *CancelSurveyRecordedResponseSubscription) require(field *big.Int) {
+func (c *CancelSurveyResponseSubscription) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
@@ -2101,25 +1773,25 @@ func (c *CancelSurveyRecordedResponseSubscription) require(field *big.Int) {
 
 // SetSubscriptionID sets the SubscriptionID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyRecordedResponseSubscription) SetSubscriptionID(subscriptionID *string) {
+func (c *CancelSurveyResponseSubscription) SetSubscriptionID(subscriptionID *string) {
 	c.SubscriptionID = subscriptionID
-	c.require(cancelSurveyRecordedResponseSubscriptionFieldSubscriptionID)
+	c.require(cancelSurveyResponseSubscriptionFieldSubscriptionID)
 }
 
 // SetProduct sets the Product field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyRecordedResponseSubscription) SetProduct(product *CancelSurveyRecordedResponseSubscriptionProduct) {
+func (c *CancelSurveyResponseSubscription) SetProduct(product *CancelSurveyResponseSubscriptionProduct) {
 	c.Product = product
-	c.require(cancelSurveyRecordedResponseSubscriptionFieldProduct)
+	c.require(cancelSurveyResponseSubscriptionFieldProduct)
 }
 
-func (c *CancelSurveyRecordedResponseSubscription) UnmarshalJSON(data []byte) error {
-	type unmarshaler CancelSurveyRecordedResponseSubscription
+func (c *CancelSurveyResponseSubscription) UnmarshalJSON(data []byte) error {
+	type unmarshaler CancelSurveyResponseSubscription
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = CancelSurveyRecordedResponseSubscription(value)
+	*c = CancelSurveyResponseSubscription(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -2129,8 +1801,8 @@ func (c *CancelSurveyRecordedResponseSubscription) UnmarshalJSON(data []byte) er
 	return nil
 }
 
-func (c *CancelSurveyRecordedResponseSubscription) MarshalJSON() ([]byte, error) {
-	type embed CancelSurveyRecordedResponseSubscription
+func (c *CancelSurveyResponseSubscription) MarshalJSON() ([]byte, error) {
+	type embed CancelSurveyResponseSubscription
 	var marshaler = struct {
 		embed
 	}{
@@ -2140,7 +1812,7 @@ func (c *CancelSurveyRecordedResponseSubscription) MarshalJSON() ([]byte, error)
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *CancelSurveyRecordedResponseSubscription) String() string {
+func (c *CancelSurveyResponseSubscription) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -2156,11 +1828,11 @@ func (c *CancelSurveyRecordedResponseSubscription) String() string {
 }
 
 var (
-	cancelSurveyRecordedResponseSubscriptionProductFieldPath        = big.NewInt(1 << 0)
-	cancelSurveyRecordedResponseSubscriptionProductFieldDisplayName = big.NewInt(1 << 1)
+	cancelSurveyResponseSubscriptionProductFieldPath        = big.NewInt(1 << 0)
+	cancelSurveyResponseSubscriptionProductFieldDisplayName = big.NewInt(1 << 1)
 )
 
-type CancelSurveyRecordedResponseSubscriptionProduct struct {
+type CancelSurveyResponseSubscriptionProduct struct {
 	// Unique identifier to reference a specific product, also known as the product path ID.
 	Path *string `json:"path,omitempty" url:"path,omitempty"`
 	// Display name of the product.
@@ -2173,28 +1845,28 @@ type CancelSurveyRecordedResponseSubscriptionProduct struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *CancelSurveyRecordedResponseSubscriptionProduct) GetPath() *string {
+func (c *CancelSurveyResponseSubscriptionProduct) GetPath() *string {
 	if c == nil {
 		return nil
 	}
 	return c.Path
 }
 
-func (c *CancelSurveyRecordedResponseSubscriptionProduct) GetDisplayName() *string {
+func (c *CancelSurveyResponseSubscriptionProduct) GetDisplayName() *string {
 	if c == nil {
 		return nil
 	}
 	return c.DisplayName
 }
 
-func (c *CancelSurveyRecordedResponseSubscriptionProduct) GetExtraProperties() map[string]interface{} {
+func (c *CancelSurveyResponseSubscriptionProduct) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *CancelSurveyRecordedResponseSubscriptionProduct) require(field *big.Int) {
+func (c *CancelSurveyResponseSubscriptionProduct) require(field *big.Int) {
 	next := new(big.Int)
 	if c.explicitFields != nil {
 		next.Set(c.explicitFields)
@@ -2205,25 +1877,25 @@ func (c *CancelSurveyRecordedResponseSubscriptionProduct) require(field *big.Int
 
 // SetPath sets the Path field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyRecordedResponseSubscriptionProduct) SetPath(path *string) {
+func (c *CancelSurveyResponseSubscriptionProduct) SetPath(path *string) {
 	c.Path = path
-	c.require(cancelSurveyRecordedResponseSubscriptionProductFieldPath)
+	c.require(cancelSurveyResponseSubscriptionProductFieldPath)
 }
 
 // SetDisplayName sets the DisplayName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CancelSurveyRecordedResponseSubscriptionProduct) SetDisplayName(displayName *string) {
+func (c *CancelSurveyResponseSubscriptionProduct) SetDisplayName(displayName *string) {
 	c.DisplayName = displayName
-	c.require(cancelSurveyRecordedResponseSubscriptionProductFieldDisplayName)
+	c.require(cancelSurveyResponseSubscriptionProductFieldDisplayName)
 }
 
-func (c *CancelSurveyRecordedResponseSubscriptionProduct) UnmarshalJSON(data []byte) error {
-	type unmarshaler CancelSurveyRecordedResponseSubscriptionProduct
+func (c *CancelSurveyResponseSubscriptionProduct) UnmarshalJSON(data []byte) error {
+	type unmarshaler CancelSurveyResponseSubscriptionProduct
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = CancelSurveyRecordedResponseSubscriptionProduct(value)
+	*c = CancelSurveyResponseSubscriptionProduct(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -2233,8 +1905,8 @@ func (c *CancelSurveyRecordedResponseSubscriptionProduct) UnmarshalJSON(data []b
 	return nil
 }
 
-func (c *CancelSurveyRecordedResponseSubscriptionProduct) MarshalJSON() ([]byte, error) {
-	type embed CancelSurveyRecordedResponseSubscriptionProduct
+func (c *CancelSurveyResponseSubscriptionProduct) MarshalJSON() ([]byte, error) {
+	type embed CancelSurveyResponseSubscriptionProduct
 	var marshaler = struct {
 		embed
 	}{
@@ -2244,7 +1916,7 @@ func (c *CancelSurveyRecordedResponseSubscriptionProduct) MarshalJSON() ([]byte,
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *CancelSurveyRecordedResponseSubscriptionProduct) String() string {
+func (c *CancelSurveyResponseSubscriptionProduct) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -4703,6 +4375,7 @@ var (
 	deleteCodesSuccessResponseFieldCodesDeleted = big.NewInt(1 << 1)
 	deleteCodesSuccessResponseFieldAction       = big.NewInt(1 << 2)
 	deleteCodesSuccessResponseFieldResult       = big.NewInt(1 << 3)
+	deleteCodesSuccessResponseFieldError        = big.NewInt(1 << 4)
 )
 
 type DeleteCodesSuccessResponse struct {
@@ -4712,8 +4385,11 @@ type DeleteCodesSuccessResponse struct {
 	CodesDeleted []string `json:"codes deleted,omitempty" url:"codes deleted,omitempty"`
 	// The operation performed.
 	Action *string `json:"action,omitempty" url:"action,omitempty"`
-	// Indicates the operation succeeded.
+	// `success`, or `error` when the operation failed. These errors return `200 OK` with the
+	// reason in `error`: always check `result`.
 	Result *DeleteCodesSuccessResponseResult `json:"result,omitempty" url:"result,omitempty"`
+	// Why the operation failed. Present only when `result` is `error`.
+	Error *string `json:"error,omitempty" url:"error,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4748,6 +4424,13 @@ func (d *DeleteCodesSuccessResponse) GetResult() *DeleteCodesSuccessResponseResu
 		return nil
 	}
 	return d.Result
+}
+
+func (d *DeleteCodesSuccessResponse) GetError() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Error
 }
 
 func (d *DeleteCodesSuccessResponse) GetExtraProperties() map[string]interface{} {
@@ -4794,6 +4477,13 @@ func (d *DeleteCodesSuccessResponse) SetResult(result *DeleteCodesSuccessRespons
 	d.require(deleteCodesSuccessResponseFieldResult)
 }
 
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteCodesSuccessResponse) SetError(error_ *string) {
+	d.Error = error_
+	d.require(deleteCodesSuccessResponseFieldError)
+}
+
 func (d *DeleteCodesSuccessResponse) UnmarshalJSON(data []byte) error {
 	type unmarshaler DeleteCodesSuccessResponse
 	var value unmarshaler
@@ -4836,17 +4526,21 @@ func (d *DeleteCodesSuccessResponse) String() string {
 	return fmt.Sprintf("%#v", d)
 }
 
-// Indicates the operation succeeded.
+// `success`, or `error` when the operation failed. These errors return `200 OK` with the
+// reason in `error`: always check `result`.
 type DeleteCodesSuccessResponseResult string
 
 const (
 	DeleteCodesSuccessResponseResultSuccess DeleteCodesSuccessResponseResult = "success"
+	DeleteCodesSuccessResponseResultError   DeleteCodesSuccessResponseResult = "error"
 )
 
 func NewDeleteCodesSuccessResponseResultFromString(s string) (DeleteCodesSuccessResponseResult, error) {
 	switch s {
 	case "success":
 		return DeleteCodesSuccessResponseResultSuccess, nil
+	case "error":
+		return DeleteCodesSuccessResponseResultError, nil
 	}
 	var t DeleteCodesSuccessResponseResult
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
