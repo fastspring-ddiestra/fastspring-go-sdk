@@ -9,8 +9,9 @@
     },
     "packageName": "dfs"
   },
-  "originGitCommit": "23791a41afe603d97e4744526dbdb5e511c196aa",
-  "originGitCommitIsDirty": true,
+  "originGitCommit": "8103adf72236998802851051b646dcc3421583c2",
+  "originGitCommitIsDirty": false,
   "invokedBy": "manual",
-  "requestedVersion": "1.0.0"
+  "requestedVersion": "1.1.0",
+  "sdkVersion": "v1.1.0"
 }

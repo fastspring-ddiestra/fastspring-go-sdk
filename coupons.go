@@ -395,6 +395,7 @@ var (
 	addCodesSuccessResponseFieldCoupon = big.NewInt(1 << 0)
 	addCodesSuccessResponseFieldCodes  = big.NewInt(1 << 1)
 	addCodesSuccessResponseFieldResult = big.NewInt(1 << 2)
+	addCodesSuccessResponseFieldError  = big.NewInt(1 << 3)
 )
 
 type AddCodesSuccessResponse struct {
@@ -414,8 +415,11 @@ type AddCodesSuccessResponse struct {
 	//   - **Verification:** Call `GET /coupons/{coupon_id}/codes`
 	//     after a write to confirm the stored codes.
 	Codes []string `json:"codes,omitempty" url:"codes,omitempty"`
-	// Indicates the operation succeeded.
+	// `success`, or `error` when the operation failed. These errors return `200 OK` with the
+	// reason in `error`: always check `result`.
 	Result *AddCodesSuccessResponseResult `json:"result,omitempty" url:"result,omitempty"`
+	// Why the operation failed. Present only when `result` is `error`.
+	Error *string `json:"error,omitempty" url:"error,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -443,6 +447,13 @@ func (a *AddCodesSuccessResponse) GetResult() *AddCodesSuccessResponseResult {
 		return nil
 	}
 	return a.Result
+}
+
+func (a *AddCodesSuccessResponse) GetError() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Error
 }
 
 func (a *AddCodesSuccessResponse) GetExtraProperties() map[string]interface{} {
@@ -480,6 +491,13 @@ func (a *AddCodesSuccessResponse) SetCodes(codes []string) {
 func (a *AddCodesSuccessResponse) SetResult(result *AddCodesSuccessResponseResult) {
 	a.Result = result
 	a.require(addCodesSuccessResponseFieldResult)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AddCodesSuccessResponse) SetError(error_ *string) {
+	a.Error = error_
+	a.require(addCodesSuccessResponseFieldError)
 }
 
 func (a *AddCodesSuccessResponse) UnmarshalJSON(data []byte) error {
@@ -524,17 +542,21 @@ func (a *AddCodesSuccessResponse) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// Indicates the operation succeeded.
+// `success`, or `error` when the operation failed. These errors return `200 OK` with the
+// reason in `error`: always check `result`.
 type AddCodesSuccessResponseResult string
 
 const (
 	AddCodesSuccessResponseResultSuccess AddCodesSuccessResponseResult = "success"
+	AddCodesSuccessResponseResultError   AddCodesSuccessResponseResult = "error"
 )
 
 func NewAddCodesSuccessResponseResultFromString(s string) (AddCodesSuccessResponseResult, error) {
 	switch s {
 	case "success":
 		return AddCodesSuccessResponseResultSuccess, nil
+	case "error":
+		return AddCodesSuccessResponseResultError, nil
 	}
 	var t AddCodesSuccessResponseResult
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1221,6 +1243,7 @@ var (
 	deleteCouponSuccessResponseFieldCoupon = big.NewInt(1 << 0)
 	deleteCouponSuccessResponseFieldAction = big.NewInt(1 << 1)
 	deleteCouponSuccessResponseFieldResult = big.NewInt(1 << 2)
+	deleteCouponSuccessResponseFieldError  = big.NewInt(1 << 3)
 )
 
 type DeleteCouponSuccessResponse struct {
@@ -1228,8 +1251,11 @@ type DeleteCouponSuccessResponse struct {
 	Coupon *string `json:"coupon,omitempty" url:"coupon,omitempty"`
 	// The operation performed. Returned as the literal string `delete coupon` (with a space), not `coupon.delete`.
 	Action *string `json:"action,omitempty" url:"action,omitempty"`
-	// Indicates the operation succeeded.
+	// `success`, or `error` when the operation failed. These errors return `200 OK` with the
+	// reason in `error`: always check `result`.
 	Result *DeleteCouponSuccessResponseResult `json:"result,omitempty" url:"result,omitempty"`
+	// Why the operation failed. Present only when `result` is `error`.
+	Error *string `json:"error,omitempty" url:"error,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1257,6 +1283,13 @@ func (d *DeleteCouponSuccessResponse) GetResult() *DeleteCouponSuccessResponseRe
 		return nil
 	}
 	return d.Result
+}
+
+func (d *DeleteCouponSuccessResponse) GetError() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Error
 }
 
 func (d *DeleteCouponSuccessResponse) GetExtraProperties() map[string]interface{} {
@@ -1294,6 +1327,13 @@ func (d *DeleteCouponSuccessResponse) SetAction(action *string) {
 func (d *DeleteCouponSuccessResponse) SetResult(result *DeleteCouponSuccessResponseResult) {
 	d.Result = result
 	d.require(deleteCouponSuccessResponseFieldResult)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteCouponSuccessResponse) SetError(error_ *string) {
+	d.Error = error_
+	d.require(deleteCouponSuccessResponseFieldError)
 }
 
 func (d *DeleteCouponSuccessResponse) UnmarshalJSON(data []byte) error {
@@ -1338,17 +1378,21 @@ func (d *DeleteCouponSuccessResponse) String() string {
 	return fmt.Sprintf("%#v", d)
 }
 
-// Indicates the operation succeeded.
+// `success`, or `error` when the operation failed. These errors return `200 OK` with the
+// reason in `error`: always check `result`.
 type DeleteCouponSuccessResponseResult string
 
 const (
 	DeleteCouponSuccessResponseResultSuccess DeleteCouponSuccessResponseResult = "success"
+	DeleteCouponSuccessResponseResultError   DeleteCouponSuccessResponseResult = "error"
 )
 
 func NewDeleteCouponSuccessResponseResultFromString(s string) (DeleteCouponSuccessResponseResult, error) {
 	switch s {
 	case "success":
 		return DeleteCouponSuccessResponseResultSuccess, nil
+	case "error":
+		return DeleteCouponSuccessResponseResultError, nil
 	}
 	var t DeleteCouponSuccessResponseResult
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

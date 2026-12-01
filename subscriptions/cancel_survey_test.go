@@ -4,7 +4,6 @@ package subscriptions
 
 import (
 	json "encoding/json"
-	fastspringgosdk "github.com/fastspring-ddiestra/fastspring-go-sdk"
 	assert "github.com/stretchr/testify/assert"
 	require "github.com/stretchr/testify/require"
 	testing "testing"
@@ -90,75 +89,6 @@ func TestSettersMarkExplicitRetrieveCancelSurveyRequest(t *testing.T) {
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestGettersRetrieveCancelSurveyResponse(t *testing.T) {
-	t.Run("GetCancelSurveyReasonsResponse", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCancelSurveyResponse{}
-		var expected *fastspringgosdk.CancelSurveyReasonsResponse
-		obj.CancelSurveyReasonsResponse = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCancelSurveyReasonsResponse(), "getter should return the property value")
-	})
-
-	t.Run("GetCancelSurveyReasonsResponse_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCancelSurveyResponse{}
-		obj.CancelSurveyReasonsResponse = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetCancelSurveyReasonsResponse(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetCancelSurveyReasonsResponse_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RetrieveCancelSurveyResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCancelSurveyReasonsResponse() // Should return zero value
-	})
-
-	t.Run("GetCancelSurveyRecordedResponse", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCancelSurveyResponse{}
-		var expected *fastspringgosdk.CancelSurveyRecordedResponse
-		obj.CancelSurveyRecordedResponse = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCancelSurveyRecordedResponse(), "getter should return the property value")
-	})
-
-	t.Run("GetCancelSurveyRecordedResponse_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &RetrieveCancelSurveyResponse{}
-		obj.CancelSurveyRecordedResponse = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetCancelSurveyRecordedResponse(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetCancelSurveyRecordedResponse_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *RetrieveCancelSurveyResponse
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCancelSurveyRecordedResponse() // Should return zero value
 	})
 
 }

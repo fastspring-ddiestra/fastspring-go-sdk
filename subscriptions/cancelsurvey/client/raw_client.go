@@ -6,6 +6,7 @@ import (
 	context "context"
 	http "net/http"
 
+	dfs "github.com/fastspring-ddiestra/fastspring-go-sdk"
 	core "github.com/fastspring-ddiestra/fastspring-go-sdk/core"
 	internal "github.com/fastspring-ddiestra/fastspring-go-sdk/internal"
 	option "github.com/fastspring-ddiestra/fastspring-go-sdk/option"
@@ -36,7 +37,7 @@ func (r *RawClient) Retrieve(
 	ctx context.Context,
 	request *subscriptions.RetrieveCancelSurveyRequest,
 	opts ...option.RequestOption,
-) (*core.Response[*subscriptions.RetrieveCancelSurveyResponse], error) {
+) (*core.Response[*dfs.CancelSurveyResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -58,7 +59,7 @@ func (r *RawClient) Retrieve(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	var response *subscriptions.RetrieveCancelSurveyResponse
+	var response *dfs.CancelSurveyResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -77,7 +78,7 @@ func (r *RawClient) Retrieve(
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*subscriptions.RetrieveCancelSurveyResponse]{
+	return &core.Response[*dfs.CancelSurveyResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
